@@ -4773,6 +4773,7 @@ function dispatchWhatsAppOrder({ isFullCheckout }) {
     `*CUSTOMER & DELIVERY*`,
     ...customerLines,
     `────────────────────`,
+    `🔎 Track live: ${location.origin}${location.pathname}#track  (Order ID: ${orderId})`,
     `Please confirm order #${orderId}.`
   ].join("\n");
 
@@ -6847,7 +6848,7 @@ syncViewWithHash();
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", redraw); else redraw();
 })();
 </script>
-<!-- ===== Delivery checker + order tracking (add-on; does not change existing code) ===== -->
+<!-- ===== Live order tracking + delivery sync (add-on; does not change existing code) ===== -->
 <style>
 .acd{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;color:var(--ink)}
 .acd h3{margin:0 0 8px;font-size:1rem}
@@ -6857,133 +6858,190 @@ syncViewWithHash();
 .acd .out{margin-top:10px;font-size:.88rem;line-height:1.6}
 .acd .bad{color:#d92d20;font-weight:700}
 .acd a{color:var(--pink);font-weight:800}
-.acd ol{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:.74rem;font-weight:700}
-.acd li{border-top:4px solid var(--line);padding-top:6px;color:var(--mute)}
-.acd li.done{border-color:var(--ok);color:var(--ok)}
-</style>
-<script>
-(function () {
-  /* ===== SHOP OWNER SETTINGS ===== */
-  var TRACKING_URL = "";              // paste your Google Apps Script web app link between the quotes
-  var DELIVERY = {
-    minDays: 3, maxDays: 5,           // standard delivery time
-    charge: 0,                        // standard shipping in ₹ (checkout currently gives free delivery)
-    expressPrefix: "1800",            // PINs starting with this get Express Jammu
-    expressCharge: 49,
-    notAvailable: []                  // PINs you cannot deliver to, e.g. ["194101","744101"]
-  };
-
-  var STEPS = ["Confirmed", "Packed", "Shipped", "Delivered"];
-  function wa(msg) { return '<a target="_blank" rel="noopener" href="https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(msg) + '">Ask on WhatsApp</a>'; }
-  function day(n) { var d = new Date(); d.setDate(d.getDate() + n); return d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" }); }
-
-  function pinResult(pin) {
-    if (!/^[1-8]\d{5}$/.test(pin)) return '<span class="bad">Please enter a valid 6-digit PIN code.</span>';
-    if (DELIVERY.notAvailable.indexOf(pin) > -1) return '<span class="bad">Sorry, we do not deliver to ' + pin + ' yet.</span> ' + wa("Hi! Can you deliver to PIN " + pin + "?");
-    var html = '✅ <b>Delivery available to ' + pin + '</b><br>Estimated: ' + day(DELIVERY.minDays) + ' – ' + day(DELIVERY.maxDays) +
-      '<br>Shipping: <b>' + (DELIVERY.charge ? "₹" + DELIVERY.charge : "FREE") + '</b>';
-    if (pin.indexOf(DELIVERY.expressPrefix) === 0) html += '<br>⚡ Express Jammu Priority available (+₹' + DELIVERY.expressCharge + ')';
-    return html + '<br><small>Dates are estimates. We confirm on WhatsApp.</small>';
-  }
-  function onGo(el, run) {
-    el.querySelector("button").addEventListener("click", run);
-    el.querySelector("form").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); run(); } });
-    el.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); });
-  }
-  function pinCard() {
-    var el = document.createElement("div");
-    el.className = "acd acd-pin";
-    el.innerHTML = '<h3>🚚 Check delivery</h3><form><input inputmode="numeric" maxlength="6" placeholder="Enter PIN code" aria-label="PIN code"><button type="button">Check</button></form><div class="out" aria-live="polite"></div>';
-    onGo(el, function () {
-      el.querySelector(".out").innerHTML = pinResult(el.querySelector("input").value.trim());
-    });
-    return el;
-  }
-
-  function trackCard() {
-    var el = document.createElement("div");
-    el.className = "acd acd-track";
-    el.innerHTML = '<h3>📦 Track your order</h3><form><input name="id" placeholder="Order ID, e.g. AC123456" aria-label="Order ID"><input name="ph" type="tel" placeholder="Phone number used for order" aria-label="Phone number"><button type="button">Track</button></form><div class="out" aria-live="polite"></div>';
-    var out = el.querySelector(".out");
-    onGo(el, function () {
-      var id = el.querySelector('[name="id"]').value.replace(/[#\s]/g, "").toUpperCase();
-      var ph = el.querySelector('[name="ph"]').value.replace(/\D/g, "").slice(-10);
-      if (!id || ph.length !== 10) { out.innerHTML = '<span class="bad">Enter your order ID and 10-digit phone number.</span>'; return; }
-      var ask = wa("Hi! Please share the status of my order #" + id);
-      if (!TRACKING_URL) { out.innerHTML = "Online tracking is coming soon. " + ask; return; }
-      out.textContent = "Checking…";
-      fetch(TRACKING_URL + "?id=" + encodeURIComponent(id) + "&phone=" + ph)
-        .then(function (r) { return r.json(); })
-        .then(function (d) {
-          if (!d.found) { out.innerHTML = '<span class="bad">No order found. Check the ID and phone number.</span> A new order can take some time to appear. ' + ask; return; }
-          var at = STEPS.map(function (s) { return s.toLowerCase(); }).indexOf(String(d.status).toLowerCase());
-          if (at < 0) { out.innerHTML = "Status: <b>" + escAdv(d.status || "Waiting for confirmation") + "</b>. " + ask; return; }
-          var html = "<b>Order #" + escAdv(id) + "</b><ol>" + STEPS.map(function (s, i) { return '<li class="' + (i <= at ? "done" : "") + '">' + (i <= at ? "✓ " : "") + s + "</li>"; }).join("") + "</ol>";
-          if (d.updated) html += "Updated: " + escAdv(d.updated) + "<br>";
-          if (d.courier) html += "Courier: " + escAdv(d.courier) + "<br>";
-          if (/^https:\/\//i.test(d.link || "")) html += '<a target="_blank" rel="noopener" href="' + escAdv(d.link) + '">Track with courier →</a><br>';
-          out.innerHTML = html + ask;
-        })
-        .catch(function () { out.innerHTML = '<span class="bad">Could not check right now.</span> ' + ask; });
-    });
-    return el;
-  }
-
-  /* save each new website order to the owner's private sheet */
-  var send = document.getElementById("coSendWaBtn"), before = null;
-  document.addEventListener("click", function () { before = orderHistory[0]; }, true);
-  send.addEventListener("click", function () {
-    var o = orderHistory[0];
-    if (!TRACKING_URL || !o || o === before) return;
-    function v(id) { return document.getElementById(id).value.trim(); }
-    fetch(TRACKING_URL, { method: "POST", mode: "no-cors", keepalive: true, body: JSON.stringify({
-      id: o.id, phone: v("coPhone"), name: v("coName"), address: v("coAddr") + ", " + v("coCityPin"),
-      items: o.itemsSummary, total: o.totalStr, payment: o.pm
-    }) }).catch(function () {});
-  });
-
-  /* home page */
-  var home = document.createElement("section");
-  home.id = "acDelivery";
-  home.appendChild(pinCard());
-  home.appendChild(trackCard());
-  var reels = document.getElementById("reelsSection");
-  reels.parentNode.insertBefore(home, reels);
-
-  /* product page: PIN checker under the price */
-  var panel = document.getElementById("detailPanel"), card = pinCard();
-  function place() {
-    var price = panel.querySelector(".detail-price-box");
-    if (price && price.nextSibling !== card) price.parentNode.insertBefore(card, price.nextSibling);
-  }
-  new MutationObserver(place).observe(panel, { childList: true });
-  place();
-})();
-</script>
-<!-- ===== Track Order page + button (add-on) ===== -->
-<style>
+.acd .live{display:flex;align-items:center;gap:7px;font-size:.78rem;color:var(--mute);margin-top:10px}
+.acd .live[hidden]{display:none}
+.acd .dot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none;animation:acpulse 1.4s ease-in-out infinite}
+.acd .live.off .dot{background:var(--mute);animation:none}
+@keyframes acpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.acd .dot{animation:none}}
+.acd ol{list-style:none;padding:0;margin:12px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:.66rem;font-weight:700}
+.acd ol li{border-top:4px solid var(--line);padding-top:6px;color:var(--mute)}
+.acd ol li.done{border-color:var(--ok);color:var(--ok)}
+.acd ol li.now{border-color:var(--pink);color:var(--pink)}
+.acd ul.ev{list-style:none;padding:0 0 0 14px;margin:12px 0 0;border-left:2px solid var(--line)}
+.acd ul.ev li{position:relative;padding:0 0 12px 8px;font-size:.84rem}
+.acd ul.ev li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+.acd ul.ev li:first-child::before{background:var(--pink)}
+.acd ul.ev small{color:var(--mute)}
 #acTrackBtn{background:var(--soft-pink);color:var(--pink);border:1.5px solid var(--pink);border-radius:10px;padding:9px 12px;font-weight:800;font-size:.84rem;white-space:nowrap;cursor:pointer}
 #acTrackPage{display:none;position:fixed;inset:0;z-index:9000;background:var(--bg);color:var(--ink);overflow:auto;padding:16px}
 #acTrackPage.open{display:block}
 #acTrackPage .inner{max-width:560px;margin:0 auto}
 #acTrackPage h2{font-size:1.25rem;margin:16px 0 0}
-#acTrackPage .acd-track input{flex-basis:100%}
+#acTrackPage .acd input{flex-basis:100%}
 </style>
 <script>
 (function () {
-  var cards = document.getElementById("acDelivery");
+  /* ===== SHOP OWNER SETTINGS ===== */
+  var TRACKING_API = "";      // paste your deployed delivery-proxy URL, e.g. "https://aditya-delivery.yourname.workers.dev"
+  var POLL_MS = 30000;        // how often a customer's open tracking page refreshes (30 seconds)
+
+  var STEPS = ["Confirmed", "Packed", "Shipped", "Out for delivery", "Delivered"];
+  var LS_KEY = "ac_last_order";
+
+  function wa(msg) { return '<a target="_blank" rel="noopener" href="https://wa.me/' + SHOP.whatsapp + '?text=' + encodeURIComponent(msg) + '">Ask on WhatsApp</a>'; }
+  function store(v) { try { if (v === undefined) return localStorage.getItem(LS_KEY) || ""; localStorage.setItem(LS_KEY, v); } catch (e) {} return ""; }
+  function fmt(t) {
+    var d = new Date(t);
+    if (isNaN(d.getTime())) return String(t || "");
+    return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  }
+  function clock() { return new Date().toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", second: "2-digit" }); }
+
+  /* ---------- demo mode: type DEMO in the box to preview live updates without any API ---------- */
+  var demoStart = 0;
+  function demo() {
+    var n = Math.min(4, Math.floor((Date.now() - demoStart) / 10000));
+    var evs = [
+      ["Order confirmed", "Aditya Cosmetic, Jammu"],
+      ["Packed and ready for pickup", "Aditya Cosmetic, Jammu"],
+      ["Shipment picked up / in transit", "Jammu hub"],
+      ["Out for delivery", "Your city"],
+      ["Delivered", "Your address"]
+    ];
+    var events = [];
+    for (var i = n; i >= 0; i--) events.push({ time: new Date(demoStart + i * 10000).toISOString(), status: evs[i][0], location: evs[i][1] });
+    return { found: true, stage: n, status: evs[n][0], courier: "Demo Courier", awb: "DEMO000123", events: events, updated: new Date().toISOString() };
+  }
+
+  /* ---------- tracking card ---------- */
+  var card = document.createElement("div");
+  card.className = "acd acd-track";
+  card.innerHTML = '<h3>📦 Track your order</h3>' +
+    '<form><input name="id" placeholder="Enter your order ID (e.g. AC123456)" aria-label="Order ID or AWB number" autocomplete="off"><button type="button">Track</button></form>' +
+    '<div class="live" hidden><span class="dot"></span><span class="live-txt"></span></div><div class="out" aria-live="polite"></div>';
+  var input = card.querySelector("input"), live = card.querySelector(".live"), liveTxt = card.querySelector(".live-txt"), out = card.querySelector(".out");
+  var timer = null, curId = "", busy = false;
+
+  function setLive(on, txt) { live.hidden = false; live.classList.toggle("off", !on); liveTxt.textContent = txt; }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+  function render(d, id) {
+    var at = Math.max(0, Math.min(4, Number(d.stage) || 0));
+    var html = "<b>Order #" + escAdv(id) + "</b>" + (d.status ? " · " + escAdv(d.status) : "");
+    html += "<ol>" + STEPS.map(function (s, i) {
+      return '<li class="' + (i < at || (i === at && at === 4) ? "done" : i === at ? "now" : "") + '">' + (i < at || (i === at && at === 4) ? "✓ " : "") + s + "</li>";
+    }).join("") + "</ol>";
+    if (d.eta) html += "Expected delivery: <b>" + escAdv(fmt(d.eta)) + "</b><br>";
+    if (d.courier) html += "Courier: " + escAdv(d.courier) + (d.awb ? " · AWB " + escAdv(d.awb) : "") + "<br>";
+    if (/^https:\/\//i.test(d.link || "")) html += '<a target="_blank" rel="noopener" href="' + escAdv(d.link) + '">Open courier tracking →</a><br>';
+    if (d.events && d.events.length) {
+      html += '<ul class="ev">' + d.events.slice(0, 10).map(function (e) {
+        return "<li><b>" + escAdv(e.status || "") + "</b><br><small>" + escAdv([e.location, fmt(e.time)].filter(Boolean).join(" · ")) + "</small></li>";
+      }).join("") + "</ul>";
+    }
+    out.innerHTML = html + wa("Hi! Please share the status of my order #" + id);
+  }
+
+  function request(id) {
+    if (id === "DEMO") return Promise.resolve(demo());
+    if (!TRACKING_API) return Promise.reject(new Error("noapi"));
+    return fetch(TRACKING_API.replace(/\/$/, "") + "/track?id=" + encodeURIComponent(id)).then(function (r) {
+      if (!r.ok) throw new Error("http " + r.status);
+      return r.json();
+    });
+  }
+
+  function poll() {
+    if (!curId || busy || document.hidden) return;
+    busy = true;
+    var id = curId;
+    request(id).then(function (d) {
+      if (id !== curId) return;
+      if (!d || !d.found) {
+        stop();
+        live.hidden = true;
+        out.innerHTML = '<span class="bad">' + (d && d.pending ? "Your order is received. Live tracking starts once the courier picks it up." : "No order found. Check the ID.") + "</span> " + wa("Hi! Please share the status of my order #" + id);
+        return;
+      }
+      render(d, id);
+      if (Number(d.stage) >= 4) { stop(); setLive(false, "Delivered · tracking complete"); }
+      else setLive(true, "Live · last checked " + clock() + " · refreshes automatically");
+    }).catch(function (e) {
+      if (id !== curId) return;
+      if (e && e.message === "noapi") {
+        stop(); live.hidden = true;
+        out.innerHTML = "Opening WhatsApp…";
+        location.href = "https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent("Hi! Please share the status of my order #" + id);
+      } else setLive(false, "Connection problem · retrying…");
+    }).then(function () { busy = false; });
+  }
+
+  function start(raw) {
+    var id = String(raw || "").replace(/[#\s]/g, "").toUpperCase();
+    if (!id) { out.innerHTML = '<span class="bad">Enter your order ID or AWB number.</span>'; return; }
+    if (id !== "DEMO") {
+      store(id);
+      window.open("https://wa.me/" + SHOP.whatsapp + "?text=" + encodeURIComponent("Hi! Please share the status of my order #" + id), "_blank");
+      return;
+    }
+    stop();
+    curId = id;
+    input.value = id;
+    if (id !== "DEMO") store(id);
+    if (id === "DEMO") demoStart = Date.now();
+    out.textContent = "Checking…";
+    live.hidden = true;
+    poll();
+    timer = setInterval(poll, id === "DEMO" ? 5000 : POLL_MS);
+  }
+
+  card.querySelector("button").addEventListener("click", function () { start(input.value); });
+  card.querySelector("form").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); start(input.value); } });
+  card.querySelector("form").addEventListener("submit", function (e) { e.preventDefault(); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && timer) poll(); });
+
+  /* ---------- send each new website order to the delivery service ---------- */
+  var send = document.getElementById("coSendWaBtn"), before = null, snap = null;
+  function v(id) { var el = document.getElementById(id); return el ? el.value.trim() : ""; }
+  document.addEventListener("click", function (e) {
+    before = orderHistory[0];
+    snap = null;
+    if (!e.target.closest || !e.target.closest("#coSendWaBtn")) return;
+    try {
+      snap = {
+        items: getValidCartEntries().map(function (x) {
+          return { name: x.prod.n, shade: x.shade.name, sku: x.shade.sku || x.prod.sku || "", units: cart[x.key], price: x.prod.p };
+        }),
+        name: v("coName"), phone: v("coPhone"), altPhone: v("coAltPhone"), address: v("coAddr"), cityPin: v("coCityPin")
+      };
+    } catch (err) { snap = null; }
+  }, true);
+  send.addEventListener("click", function () {
+    var o = orderHistory[0];
+    if (!o || o === before) return;               /* validation failed, no order was created */
+    store(o.id);
+    if (!TRACKING_API || !snap) return;
+    fetch(TRACKING_API.replace(/\/$/, "") + "/order", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify({
+        orderId: o.id, name: snap.name, phone: snap.phone, altPhone: snap.altPhone, address: snap.address, cityPin: snap.cityPin,
+        items: snap.items, total: Number(String(o.totalStr).replace(/[^\d.]/g, "")) || 0, payment: o.pm
+      })
+    }).catch(function () {});
+  });
+
+  /* ---------- Track Order page + header button ---------- */
   var bag = document.getElementById("openBagBtn");
-  if (!cards || !bag) return;
+  if (!bag) return;
   var page = document.createElement("div");
   page.id = "acTrackPage";
-  page.innerHTML = '<div class="inner"><button type="button" class="back-btn">← Back to Store</button><h2>Delivery &amp; Order Tracking</h2></div>';
-  page.querySelector(".inner").appendChild(cards);
+  page.innerHTML = '<div class="inner"><button type="button" class="back-btn">← Back to Store</button><h2>Order Tracking</h2></div>';
+  page.querySelector(".inner").appendChild(card);
   document.body.appendChild(page);
 
   var btn = document.createElement("button");
-  btn.type = "button";
-  btn.id = "acTrackBtn";
-  btn.textContent = "📦 Track Order";
+  btn.type = "button"; btn.id = "acTrackBtn"; btn.textContent = "📦 Track Order";
   bag.parentNode.insertBefore(btn, bag);
 
   /* the page has its own address (#track), so the phone's Back button closes it */
@@ -6992,11 +7050,13 @@ syncViewWithHash();
     var open = location.hash === "#track";
     page.classList.toggle("open", open);
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) {
+      var last = store();
+      if (last && !input.value) input.value = last;
+    } else stop();
   }
   btn.addEventListener("click", function () { openedHere = true; location.hash = "track"; });
-  page.querySelector(".back-btn").addEventListener("click", function () {
-    if (openedHere) history.back(); else location.hash = "";
-  });
+  page.querySelector(".back-btn").addEventListener("click", function () { if (openedHere) history.back(); else location.hash = ""; });
   window.addEventListener("hashchange", sync);
   sync();
 })();

@@ -5509,6 +5509,12 @@ syncViewWithHash();
 .wiz-nav .wiz-back{background:var(--surface);color:var(--pink);border:1.5px solid var(--pink)}
 .wiz-nav .wiz-next{background:var(--pink);color:#fff;border:0;box-shadow:0 4px 14px rgba(252,39,121,.3)}
 .wiz-err{color:#b91c1c;font-size:.84rem;font-weight:700;margin:8px 0 0}
+/* Big, visible Buy & Checkout / Add to Bag buttons on product page */
+#detBuyBtn{display:block !important;width:100% !important;box-sizing:border-box !important;background:linear-gradient(90deg,#e80071,#fc2779) !important;color:#fff !important;border:0 !important;border-radius:12px !important;padding:17px 14px !important;font-size:1.15rem !important;font-weight:800 !important;box-shadow:0 6px 18px rgba(252,39,121,.4) !important;margin-top:10px !important}
+#detBuyBtn:disabled{opacity:.5 !important;box-shadow:none !important}
+#detAddBtn{display:block !important;width:100% !important;box-sizing:border-box !important;background:#fff !important;color:#fc2779 !important;border:2px solid #fc2779 !important;border-radius:12px !important;padding:15px 14px !important;font-size:1.05rem !important;font-weight:800 !important;margin-top:10px !important}
+#detAddBtn:disabled{opacity:.5 !important}
+#detWishBtn{display:block !important;width:100% !important;box-sizing:border-box !important;border-radius:12px !important;padding:13px 14px !important;font-weight:700 !important;margin-top:10px !important}
 </style>
 <script>
 (function () {
@@ -5597,6 +5603,47 @@ syncViewWithHash();
 
   render();
   window.scrollTo(0, 0);
+})();
+</script>
+
+<!-- ===== Step 4: payment screenshot option (add-on; does not change existing code) ===== -->
+<style>
+#coSsBox{margin-top:12px;padding:12px;border:1.5px dashed var(--pink);border-radius:12px;background:var(--soft-pink)}
+#coSsBox p{margin:0 0 8px;font-size:.84rem;font-weight:600;color:var(--ink)}
+#coSsBtn{display:block;width:100%;box-sizing:border-box;background:#fff;color:#0f8a4c;border:2px solid #25d366;border-radius:12px;padding:14px 12px;font-size:1rem;font-weight:800}
+</style>
+<script>
+(function () {
+  var sendBtn = document.getElementById("coSendWaBtn");
+  if (!sendBtn) return;
+  var box = document.createElement("div");
+  box.id = "coSsBox";
+  box.innerHTML = '<p>💳 Paid by UPI / Bank? Missed it earlier? Send your payment screenshot here for verification.</p>' +
+    '<button type="button" id="coSsBtn">📸 Send Payment Photo on WhatsApp</button>';
+  sendBtn.parentNode.insertBefore(box, sendBtn.nextSibling);
+
+  function selectedPm() {
+    var r = document.querySelector('input[name="coPm"]:checked');
+    return r ? r.value : "";
+  }
+  function refresh() {
+    box.style.display = selectedPm() === "Cash on Delivery" ? "none" : "block";
+  }
+  document.addEventListener("change", function (e) {
+    if (e.target && e.target.name === "coPm") refresh();
+  });
+  refresh();
+
+  document.getElementById("coSsBtn").addEventListener("click", function () {
+    var totEl = document.getElementById("coGrandTot");
+    var amt = totEl ? totEl.textContent.trim() : "";
+    var utrEl = document.getElementById("coUtr");
+    var utr = utrEl ? utrEl.value.trim() : "";
+    var msg = "Hi Aditya Cosmetic! Here is my payment screenshot" + (amt ? " of " + amt : "") +
+      " for my order." + (utr ? " UTR/Ref: " + utr : "");
+    var num = (typeof SHOP !== "undefined" && SHOP.whatsapp) ? SHOP.whatsapp : "919797787911";
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank");
+  });
 })();
 </script>
 </body>

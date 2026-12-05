@@ -2045,6 +2045,86 @@ footer strong{color:var(--pink)}
   .stage-perks{grid-template-columns:1fr}
   .stage-active-chip{max-width:calc(100% - 20px);white-space:normal;text-align:center;font-size:.76rem}
 }
+
+/* ===== Owner Studio v2: extra customization ===== */
+.adv-box{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0 12px}
+.adv-box>summary{cursor:pointer;font-weight:800;font-size:.86rem;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.adv-box>summary::-webkit-details-marker{display:none}
+.adv-box>summary small{font-weight:600;color:var(--mute);font-size:.72rem}
+.adv-box .adv-sec{margin:12px 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pink)}
+.adv-box textarea{width:100%}
+.adv-box .adv-hint{font-size:.7rem;color:var(--mute);margin-top:2px}
+.shade-row-actions{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.shade-mini-btn{padding:4px 7px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.74rem;font-weight:800;cursor:pointer;line-height:1}
+.shade-mini-btn:hover{border-color:var(--pink);color:var(--pink)}
+.shade-mini-btn.on{background:#fff7d6;border-color:#e8b923;color:#a16207}
+.shade-item-row.is-default{border-color:#e8b923;box-shadow:inset 3px 0 0 #e8b923}
+.shade-bulk-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px}
+.shade-bulk-bar .lbl{font-size:.72rem;font-weight:800;color:var(--mute)}
+
+.swatch-note{display:inline-block;margin-top:2px;padding:1px 6px;border-radius:99px;background:var(--soft-pink);color:var(--pink);font-size:.62rem;font-weight:800}
+.gallery-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.gallery-row img{width:52px;height:52px;object-fit:cover;border-radius:8px;border:1.5px solid var(--line);cursor:pointer;background:#fff}
+.gallery-row img:hover{border-color:var(--pink)}
+.adv-info{margin:12px 0;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--surface)}
+.adv-info h5{margin:0 0 6px;font-size:.82rem}
+.adv-info ul{margin:0 0 8px;padding-left:18px;font-size:.82rem;line-height:1.5}
+.adv-info table{width:100%;border-collapse:collapse;font-size:.8rem}
+.adv-info td{padding:4px 0;border-bottom:1px dashed var(--line);vertical-align:top}
+.adv-info td:first-child{color:var(--mute);width:38%;font-weight:700}
+.adv-info details{margin-top:8px;font-size:.8rem}
+.adv-info summary{cursor:pointer;font-weight:800}
+.quick-toggle-btn{padding:5px 9px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.74rem;font-weight:800;cursor:pointer}
+.quick-toggle-btn.off{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+
+/* ===== Amazon-style listing editor ===== */
+.amz{margin:6px 0 12px}
+.amz-score{display:flex;align-items:center;gap:10px;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:10px}
+.amz-bar{flex:0 0 110px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.amz-bar i{display:block;height:100%;background:#d93025;border-radius:99px;transition:width .25s,background .25s}
+.amz-score-txt{font-size:.76rem;color:var(--mute);line-height:1.35}
+.amz-score-txt b{color:var(--ink)}
+.amz-tabbar{display:flex;gap:2px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.amz-tab{flex:0 0 auto;padding:9px 13px;border:0;background:transparent;color:var(--mute);font-weight:800;font-size:.82rem;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;white-space:nowrap}
+.amz-tab.on{color:var(--pink);border-bottom-color:var(--pink)}
+.amz-pane{display:none}
+.amz-pane.on{display:block}
+.amz-save{margin:-4px 0 10px;font-size:.78rem;font-weight:800;color:var(--ok)}
+.amz .sec-h{margin:14px 0 6px;font-size:.74rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--pink)}
+.amz .hint{font-size:.7rem;color:var(--mute);margin:2px 0 8px}
+.bullet-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bullet-row span{flex:0 0 22px;height:22px;border-radius:50%;background:var(--soft-pink);color:var(--pink);font-size:.7rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.bullet-row input{flex:1;min-width:0}
+.img-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:8px 0}
+.img-slot{position:relative;aspect-ratio:1/1;border-radius:10px;border:2px dashed var(--line);background:var(--bg);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:.7rem;color:var(--mute);font-weight:700;text-align:center}
+.img-slot.filled{border:2px solid var(--line);background:#fff}
+.img-slot.filled:first-child{border-color:var(--pink)}
+.img-slot img{width:100%;height:100%;object-fit:contain}
+.img-slot.add{cursor:pointer;border-color:var(--pink);color:var(--pink);flex-direction:column;gap:2px;font-size:.74rem}
+.img-slot.add b{font-size:1.5rem;line-height:1}
+.img-slot.add input{display:none}
+.img-slot.drag{background:var(--soft-pink)}
+.img-tag{position:absolute;left:4px;top:4px;background:rgba(0,0,0,.65);color:#fff;font-size:.6rem;font-weight:800;padding:1px 6px;border-radius:99px}
+.img-slot.filled:first-child .img-tag{background:var(--pink)}
+.img-act{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:3px;padding:3px;background:rgba(255,255,255,.92)}
+.img-act button{border:1px solid var(--line);background:#fff;border-radius:5px;font-size:.72rem;padding:2px 6px;cursor:pointer;font-weight:800}
+.img-act button.rm{color:#b91c1c;border-color:#fca5a5}
+.img-url-row{display:flex;gap:6px;margin-top:6px}
+.img-url-row input{flex:1;min-width:0}
+.img-meta{font-size:.72rem;color:var(--mute);margin-top:6px}
+.img-meta.warn{color:#b91c1c;font-weight:800}
+.shade-items-list{overflow-x:auto;max-height:380px}
+.shade-item-row,.var-head{grid-template-columns:34px minmax(110px,1.3fr) minmax(90px,1fr) minmax(78px,.8fr) 58px minmax(70px,.8fr) 62px auto;min-width:800px}
+.var-head{display:grid;gap:6px;padding:0 8px 4px;font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:var(--mute);position:sticky;top:0;background:var(--bg);z-index:1}
+.shade-item-row input[type="number"]{padding:5px 6px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:.78rem;min-width:0;width:100%}
+.amz-ship{margin:10px 0;padding:9px 12px;border-radius:12px;background:var(--ok-bg);color:var(--ok);font-size:.8rem;font-weight:700;line-height:1.6}
+.gallery-row img.active{border-color:var(--pink);box-shadow:0 0 0 2px var(--soft-pink)}
+@media(min-width:760px){
+  .stage-wrap.has-gallery{display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:start}
+  .stage-wrap.has-gallery .gallery-row{grid-column:1;grid-row:1;flex-direction:column;margin:0;flex-wrap:nowrap}
+  .stage-wrap.has-gallery .detail-stage{grid-column:2;grid-row:1}
+  .stage-wrap.has-gallery .stage-perks{grid-column:1/-1;grid-row:2}
+}
 </style>
 </head>
 <body>
@@ -2475,6 +2555,8 @@ footer strong{color:var(--pink)}
             </div>
           </div>
 
+          <div id="epAdvBox"></div>
+
           <!-- Interactive Shade & Color Editor (Edit Product) -->
           <div class="shade-editor-panel" id="epShadeEditor"></div>
 
@@ -2604,6 +2686,8 @@ footer strong{color:var(--pink)}
               <input id="npReviews" type="number" min="0" value="120">
             </div>
           </div>
+
+          <div id="npAdvBox"></div>
 
           <!-- Interactive Shade & Color Editor (Add Product) -->
           <div class="shade-editor-panel" id="npShadeEditor"></div>
@@ -2920,6 +3004,317 @@ const PRODUCTS = [
   {id:20, n:"Royal Bridal Trousseau",    c:"Bridal",    nav:"Bridal & Luxe",p:1899,mrp:2599,r:4.9, rev:142, tag:"7-Piece Complete Kit",e:"👑",bg:"#ffe3ee", best:true,  d:"Complete wedding vanity box with curated shades & keepsake pouch."}
 ];
 
+
+const ADV_KEYS = ["brand","manufacturer","sku","size","weight","stockQty","maxQty","dispatchDays","returnPolicy","gstPct","hsn","shelfLife","origin","skinType","highlights","ingredients","howToUse","careNote","extraImgs","tags","variationTheme","shadeLabel","shadeDisplay","pinned","hideRating","hideOffPct"];
+const VAR_THEMES = { color: "Colour / Shade", size: "Size", scent: "Scent / Fragrance", pack: "Pack / Combo", custom: "" };
+const RETURN_TXT = { "7d": "7-day replacement", "10d": "10-day easy returns", "none": "No returns (hygiene product)" };
+function escAdv(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function advPick(p) {
+  const o = {};
+  ADV_KEYS.forEach(k => { if (p[k] !== undefined) o[k] = p[k]; });
+  return o;
+}
+function normQty(v) {
+  if (v === "" || v == null) return null;
+  const n = Math.floor(Number(v));
+  return isNaN(n) ? null : Math.max(0, n);
+}
+
+function advBoxHtml(prefix) {
+  const I = k => `${prefix}Adv_${k}`;
+  const txt = (k, label, ph) => `<div class="fld"><label for="${I(k)}">${label}</label><input id="${I(k)}" placeholder="${ph || ""}"></div>`;
+  const num = (k, label, ph, min, max) => `<div class="fld"><label for="${I(k)}">${label}</label><input id="${I(k)}" type="number" min="${min}" ${max ? `max="${max}"` : ""} placeholder="${ph || ""}"></div>`;
+  const area = (k, label, ph, rows) => `<div class="fld"><label for="${I(k)}">${label}</label><textarea id="${I(k)}" rows="${rows || 3}" placeholder="${ph || ""}"></textarea></div>`;
+  const sel = (k, label, opts) => `<div class="fld"><label for="${I(k)}">${label}</label><select id="${I(k)}" class="owner-select">${opts.map(o => `<option value="${o[0]}">${o[1]}</option>`).join("")}</select></div>`;
+  const chk = (k, label) => `<label class="check-inline" style="margin:0"><input type="checkbox" id="${I(k)}"> ${label}</label>`;
+  const slot = n => `<div data-slot="${prefix}__${n}"></div>`;
+  const tabs = [["vital", "Vital Info"], ["var", "Variations"], ["offer", "Offer"], ["img", "Images"], ["desc", "Description"], ["more", "More Details"]];
+  const pane = (id, inner) => `<div class="amz-pane${id === "vital" ? " on" : ""}" data-amz-pane="${prefix}__${id}">${inner}</div>`;
+  const bullets = [0, 1, 2, 3, 4].map(n => `<div class="bullet-row"><span>${n + 1}</span><input id="${prefix}Adv_b${n}" maxlength="200" placeholder="${["e.g. Long-lasting 12-hour wear", "e.g. Dermatologically tested", "e.g. Cruelty free & paraben free", "", ""][n]}"></div>`).join("");
+  return `
+  <div class="amz" id="${prefix}Amz">
+    <div class="amz-score"><div class="amz-bar"><i style="width:0%"></i></div><div class="amz-score-txt"></div></div>
+    <div class="amz-tabbar" role="tablist">${tabs.map((t, i) => `<button type="button" class="amz-tab${i === 0 ? " on" : ""}" data-amz-tab="${prefix}__${t[0]}">${t[1]}</button>`).join("")}</div>
+
+    ${pane("vital", `
+      ${slot("vital_a")}
+      <div class="owner-grid-2">${txt("brand", "Brand Name", "Default: Aditya Cosmetic")}${txt("manufacturer", "Manufacturer", "e.g. Aditya Labs Pvt Ltd")}</div>
+      <div class="owner-grid-2">${txt("sku", "Seller SKU / Product ID", "e.g. AC-LIP-001")}${txt("size", "Net Quantity / Size", "e.g. 4.5 g / 30 ml")}</div>
+      ${slot("vital_b")}`)}
+
+    ${pane("var", `
+      <div class="sec-h">Variation Theme</div>
+      <div class="owner-grid-3">
+        ${sel("variationTheme", "Variation Type", [["color", "Colour / Shade"], ["size", "Size"], ["scent", "Scent / Fragrance"], ["pack", "Pack / Combo"], ["custom", "Custom title"]])}
+        ${txt("shadeLabel", "Custom Selector Title", "Overrides the type above")}
+        ${sel("shadeDisplay", "Disabled Variations Are", [["show", "Shown as Sold Out"], ["hide", "Hidden completely"]])}
+      </div>
+      <div class="hint">Each variation has its own colour, name, finish/size, SKU, stock and badge. Stock 0 marks a variation sold out automatically.</div>
+      ${slot("var")}`)}
+
+    ${pane("offer", `
+      ${slot("offer_a")}
+      <div class="amz-save"></div>
+      ${slot("offer_b")}
+      <div class="owner-grid-3">${num("stockQty", "Quantity in Stock", "Blank = unlimited", 0)}${num("maxQty", "Max Qty Per Order", "1 – 20", 1, 20)}${num("dispatchDays", "Dispatch Time (days)", "e.g. 2", 0, 30)}</div>
+      <div class="hint">Stock 0 = Out of Stock. 5 or fewer shows "Only N Left" to shoppers.</div>
+      <div class="owner-grid-2">
+        ${sel("returnPolicy", "Return Policy", [["", "Not specified"], ["7d", "7-day replacement"], ["10d", "10-day easy returns"], ["none", "No returns (hygiene)"]])}
+        ${num("gstPct", "GST Rate (%)", "e.g. 18", 0, 100)}
+      </div>
+      ${slot("offer_c")}
+      <div class="sec-h">Display Options</div>
+      <div class="owner-grid-3">${chk("pinned", "📌 Pin to top of store")}${chk("hideRating", "Hide rating &amp; reviews")}${chk("hideOffPct", "Hide % OFF tag")}</div>
+      <div style="height:8px"></div>
+      ${slot("offer_d")}`)}
+
+    ${pane("img", `
+      <div class="sec-h">Product Images</div>
+      <div id="${prefix}ImgMgr"></div>
+      <div style="display:none">${slot("img_hide")}<textarea id="${I("extraImgs")}"></textarea></div>`)}
+
+    ${pane("desc", `
+      <div class="sec-h">Key Product Features (Bullet Points)</div>
+      <div class="hint">Shown as “About this item” on the product page. Up to 5 points.</div>
+      ${bullets}
+      <div class="sec-h">Product Description</div>
+      ${slot("desc")}
+      <div class="owner-grid-2">
+        ${area("howToUse", "How To Use (overrides category default)", "Leave blank to use the default")}
+        ${area("careNote", "Storage &amp; Care (overrides default)", "Leave blank to use the default")}
+      </div>`)}
+
+    ${pane("more", `
+      <div class="owner-grid-3">${txt("skinType", "Suitable For", "e.g. All skin types")}${txt("shelfLife", "Shelf Life / Expiry", "e.g. 24 months from mfg")}${txt("origin", "Country of Origin", "e.g. India")}</div>
+      <div class="owner-grid-2">${txt("weight", "Item Weight", "e.g. 25 g")}${txt("hsn", "HSN Code", "e.g. 33041000")}</div>
+      ${area("ingredients", "Ingredients", "Aqua, Glycerin, Vitamin C ...")}
+      <div class="sec-h">Search Keywords</div>
+      ${txt("tags", "Generic Keywords (comma separated)", "e.g. nude lipstick, bridal, long-lasting")}
+      <div class="hint">Shoppers searching these words will find this product.</div>`)}
+  </div>`;
+}
+
+function fillAdv(prefix, prod) {
+  const g = k => document.getElementById(`${prefix}Adv_${k}`);
+  prod = prod || {};
+  ["brand","manufacturer","sku","size","weight","stockQty","maxQty","dispatchDays","gstPct","hsn","shelfLife","origin","skinType","ingredients","howToUse","careNote","tags","shadeLabel"].forEach(k => {
+    const el = g(k); if (el) el.value = prod[k] == null ? "" : prod[k];
+  });
+  [0, 1, 2, 3, 4].forEach(n => { const el = g(`b${n}`); if (el) el.value = (prod.highlights || [])[n] || ""; });
+  if (g("extraImgs")) g("extraImgs").value = (prod.extraImgs || []).join("\n");
+  if (g("shadeDisplay")) g("shadeDisplay").value = prod.shadeDisplay || "show";
+  if (g("variationTheme")) g("variationTheme").value = prod.variationTheme || "color";
+  if (g("returnPolicy")) g("returnPolicy").value = prod.returnPolicy || "";
+  ["pinned","hideRating","hideOffPct"].forEach(k => { if (g(k)) g(k).checked = !!prod[k]; });
+  if (typeof amzScore === "function") amzScore(prefix);
+}
+function applyAdv(prod, prefix) {
+  const g = k => document.getElementById(`${prefix}Adv_${k}`);
+  const s = k => (g(k) ? g(k).value.trim() : "");
+  ["brand","manufacturer","sku","size","weight","hsn","shelfLife","origin","skinType","ingredients","howToUse","careNote","tags","shadeLabel"].forEach(k => { prod[k] = s(k); });
+  prod.highlights = [0, 1, 2, 3, 4].map(n => s(`b${n}`)).filter(Boolean);
+  prod.extraImgs = (g("extraImgs") ? g("extraImgs").value : "").split(/\r?\n/).map(x => x.trim()).filter(u => /^(https?:|data:image)/i.test(u));
+  prod.stockQty = normQty(s("stockQty"));
+  const m = normQty(s("maxQty"));
+  prod.maxQty = m === null ? null : Math.min(20, Math.max(1, m));
+  prod.dispatchDays = normQty(s("dispatchDays"));
+  const gst = normQty(s("gstPct"));
+  prod.gstPct = gst === null ? null : Math.min(100, gst);
+  prod.returnPolicy = g("returnPolicy") ? g("returnPolicy").value : "";
+  prod.shadeDisplay = g("shadeDisplay") ? g("shadeDisplay").value : "show";
+  prod.variationTheme = g("variationTheme") ? g("variationTheme").value : "color";
+  prod.pinned = !!(g("pinned") && g("pinned").checked);
+  prod.hideRating = !!(g("hideRating") && g("hideRating").checked);
+  prod.hideOffPct = !!(g("hideOffPct") && g("hideOffPct").checked);
+  if (prod.stockQty === 0) prod.stockStatus = "out_of_stock";
+}
+
+function advInfoHtml(prod) {
+  const hl = (prod.highlights || []).length ? `<h5>About this item</h5><ul>${prod.highlights.map(h => `<li>${escAdv(h)}</li>`).join("")}</ul>` : "";
+  const rows = [
+    ["Brand", prod.brand], ["Manufacturer", prod.manufacturer], ["Item Weight", prod.weight], ["Net Quantity", prod.size],
+    ["Model / SKU", prod.sku], ["Suitable For", prod.skinType], ["Shelf Life", prod.shelfLife],
+    ["Country of Origin", prod.origin], ["HSN Code", prod.hsn]
+  ].filter(r => r[1]);
+  const tbl = rows.length ? `<h5 style="margin-top:8px">Product information</h5><table>${rows.map(r => `<tr><td>${r[0]}</td><td>${escAdv(r[1])}</td></tr>`).join("")}</table>` : "";
+  const ing = prod.ingredients ? `<details open><summary>Ingredients</summary><p style="margin:6px 0 0;line-height:1.5">${escAdv(prod.ingredients)}</p></details>` : "";
+  const ship = [];
+  ship.push("✔ Free delivery · Sold by Aditya Cosmetic");
+  if (prod.dispatchDays != null) ship.push(prod.dispatchDays === 0 ? "✔ Dispatched same day" : `✔ Dispatched within ${prod.dispatchDays} day${prod.dispatchDays > 1 ? "s" : ""}`);
+  if (prod.returnPolicy && RETURN_TXT[prod.returnPolicy]) ship.push(`✔ ${RETURN_TXT[prod.returnPolicy]}`);
+  if (prod.gstPct != null) ship.push(`✔ Inclusive of ${prod.gstPct}% GST`);
+  const shipBox = `<div class="amz-ship">${ship.join("<br>")}</div>`;
+  const main = (hl || tbl || ing) ? `<div class="adv-info">${hl}${tbl}${ing}</div>` : "";
+  return shipBox + main;
+}
+function galleryHtml(prod) {
+  const imgs = [prod.img, ...(prod.extraImgs || [])].filter(Boolean);
+  if (imgs.length < 2) return "";
+  return `<div class="gallery-row">${imgs.map((u, i) => `<img class="${i === 0 ? "active" : ""}" src="${escAdv(u)}" alt="Product photo ${i + 1}" onclick="swapStageImg(this.src,this)" onmouseenter="swapStageImg(this.src,this)" onerror="this.remove()">`).join("")}</div>`;
+}
+function swapStageImg(src, el) {
+  const st = document.querySelector(".detail-stage");
+  if (!st) return;
+  let im = st.querySelector("img.stage-img");
+  if (!im) {
+    const em = st.querySelector(".stage-emoji");
+    if (em) em.style.display = "none";
+    im = document.createElement("img");
+    im.className = "stage-img";
+    st.insertBefore(im, st.querySelector(".stage-active-chip"));
+  }
+  im.style.display = "";
+  im.src = src;
+  document.querySelectorAll(".gallery-row img").forEach(i => i.classList.toggle("active", i === el));
+}
+
+/* ---------- Amazon-style image manager ---------- */
+const amzImgs = { np: [], ep: [] };
+const AMZ_MAX_IMGS = 9;
+function amzCompress(file, cb) {
+  const r = new FileReader();
+  r.onload = ev => {
+    const im = new Image();
+    im.onload = () => {
+      const max = 800;
+      const sc = Math.min(1, max / Math.max(im.width, im.height));
+      const w = Math.max(1, Math.round(im.width * sc)), h = Math.max(1, Math.round(im.height * sc));
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      const x = c.getContext("2d");
+      x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+      x.drawImage(im, 0, 0, w, h);
+      cb(c.toDataURL("image/jpeg", 0.78));
+    };
+    im.onerror = () => cb(null);
+    im.src = ev.target.result;
+  };
+  r.onerror = () => cb(null);
+  r.readAsDataURL(file);
+}
+function amzSyncImgs(p) {
+  const a = amzImgs[p];
+  const main = a[0] || "";
+  const isData = s => /^data:/i.test(s);
+  const ex = document.getElementById(`${p}Adv_extraImgs`);
+  if (ex) ex.value = a.slice(1).join("\n");
+  if (p === "np") {
+    uploadedImageDataUrl = isData(main) ? main : "";
+    document.getElementById("npImgUrl").value = (main && !isData(main)) ? main : "";
+    updateImagePreview();
+  } else {
+    editProdImageDataUrl = isData(main) ? main : "";
+    document.getElementById("epImgUrl").value = (main && !isData(main)) ? main : "";
+    editClearPhotoFlag = !main;
+  }
+}
+function amzRenderImgs(p) {
+  const box = document.getElementById(`${p}ImgMgr`);
+  if (!box) return;
+  const a = amzImgs[p];
+  let slots = "";
+  for (let i = 0; i < AMZ_MAX_IMGS; i++) {
+    const tag = i === 0 ? "MAIN" : `PT0${i}`;
+    if (a[i]) {
+      slots += `<div class="img-slot filled"><img src="${escAdv(a[i])}" alt="${tag}" onerror="this.style.opacity=.25"><span class="img-tag">${tag}</span>
+        <div class="img-act">
+          <button type="button" data-img-act="${p}__${i}__left" title="Move left">◀</button>
+          <button type="button" data-img-act="${p}__${i}__right" title="Move right">▶</button>
+          ${i > 0 ? `<button type="button" data-img-act="${p}__${i}__main" title="Make main image">★</button>` : ""}
+          <button type="button" class="rm" data-img-act="${p}__${i}__rm" title="Remove">✕</button>
+        </div></div>`;
+    } else if (i === a.length) {
+      slots += `<label class="img-slot add"><b>+</b>Add photo<input type="file" accept="image/*" multiple data-img-file="${p}"></label>`;
+    } else {
+      slots += `<div class="img-slot"><span>${tag}</span></div>`;
+    }
+  }
+  const bytes = a.reduce((n, s) => n + (/^data:/i.test(s) ? s.length * 0.75 : 0), 0);
+  const kb = Math.round(bytes / 1024);
+  box.innerHTML = `
+    <div class="hint">Upload up to ${AMZ_MAX_IMGS} images — first is the MAIN image. Drag &amp; drop files onto the grid, or click “Add photo”. Clean, bright photos sell best.</div>
+    <div class="img-slots" data-img-drop="${p}">${slots}</div>
+    <div class="img-url-row"><input type="url" id="${p}ImgUrlAdd" placeholder="Or paste an image URL (https://...)"><button type="button" class="btn-white" data-img-addurl="${p}" style="padding:6px 12px;font-size:.78rem">Add URL</button></div>
+    <div class="img-meta${kb > 3000 ? " warn" : ""}">${a.length}/${AMZ_MAX_IMGS} photos · uploaded photos ≈ ${kb} KB${kb > 3000 ? " — too large, browser storage may fail. Remove a photo or use URLs." : " (browser storage limit ≈ 5 MB total)"}</div>`;
+}
+function amzLoadImgs(p, prod) {
+  prod = prod || {};
+  amzImgs[p] = [prod.img, ...(prod.extraImgs || [])].filter(Boolean).slice(0, AMZ_MAX_IMGS);
+  amzRenderImgs(p);
+  amzSyncImgs(p);
+  amzScore(p);
+}
+function amzAddImages(p, files) {
+  const list = Array.from(files || []).filter(f => /^image\//.test(f.type));
+  const room = AMZ_MAX_IMGS - amzImgs[p].length;
+  const take = list.slice(0, Math.max(0, room));
+  if (!take.length) return;
+  let i = 0;
+  const next = () => {
+    if (i >= take.length) { amzRenderImgs(p); amzSyncImgs(p); amzScore(p); return; }
+    amzCompress(take[i++], d => { if (d) amzImgs[p].push(d); next(); });
+  };
+  next();
+}
+function amzScore(p) {
+  const box = document.getElementById(`${p}Amz`);
+  if (!box) return;
+  const v = id => ((document.getElementById(id) || {}).value || "").trim();
+  const shades = p === "np" ? npDraftShades : epDraftShades;
+  const bullets = [0, 1, 2, 3, 4].filter(n => v(`${p}Adv_b${n}`)).length;
+  const checks = [
+    [v(`${p}Name`).length >= 10, 10, "use a longer, descriptive title"],
+    [Number(v(`${p}Price`)) > 0 && Number(v(`${p}Mrp`)) > 0, 10, "set price and MRP"],
+    [!!v(`${p}Adv_brand`), 8, "add the brand"],
+    [amzImgs[p].length >= 1, 15, "add a main photo"],
+    [amzImgs[p].length >= 3, 10, "add 3+ photos"],
+    [bullets >= 3, 12, "add 3+ bullet points"],
+    [v(`${p}Desc`).length >= 60, 12, "write a fuller description"],
+    [!!v(`${p}Adv_tags`), 8, "add search keywords"],
+    [(shades || []).some(s => !s.disabled), 7, "add an active variation"],
+    [!!v(`${p}Adv_size`), 4, "add net quantity / size"],
+    [!!(v(`${p}Adv_ingredients`) || v(`${p}Adv_howToUse`)), 4, "add ingredients or usage"]
+  ];
+  const score = checks.reduce((n, c) => n + (c[0] ? c[1] : 0), 0);
+  const miss = checks.filter(c => !c[0]).slice(0, 2).map(c => c[2]);
+  const bar = box.querySelector(".amz-bar i");
+  bar.style.width = score + "%";
+  bar.style.background = score >= 80 ? "#16a34a" : score >= 50 ? "#e8a317" : "#d93025";
+  box.querySelector(".amz-score-txt").innerHTML = `<b>Listing quality: ${score}%</b>${miss.length ? " — to improve: " + miss.join(", ") : " — great listing!"}`;
+  const pr = Number(v(`${p}Price`)), mr = Number(v(`${p}Mrp`));
+  const sv = box.querySelector(".amz-save");
+  if (sv) sv.textContent = (pr > 0 && mr > pr) ? `Shoppers save ₹${(mr - pr).toLocaleString("en-IN")} (${Math.round(((mr - pr) / mr) * 100)}% off)` : "";
+}
+function amzBuild(p) {
+  const box = document.getElementById(`${p}AdvBox`);
+  if (!box) return;
+  box.innerHTML = advBoxHtml(p);
+  const $i = id => document.getElementById(id);
+  const slot = n => box.querySelector(`[data-slot="${p}__${n}"]`);
+  const grid = id => { const el = $i(id); return el ? el.closest(".owner-grid-2,.owner-grid-3") : null; };
+  const fld = id => { const el = $i(id); return el ? el.closest(".fld") : null; };
+  const mv = (el, s) => { const t = slot(s); if (el && t) t.appendChild(el); };
+  mv(fld(p + "Name"), "vital_a");
+  mv(grid(p + "Cat"), "vital_b");
+  mv(grid(p + "Price"), "offer_a");
+  mv(grid(p + "StockStatus"), "offer_b");
+  mv(grid(p + "Rating"), "offer_c");
+  mv($i(p + "Best") && $i(p + "Best").closest(".owner-grid-2"), "offer_d");
+  mv($i(p + "ShadeEditor"), "var");
+  mv(fld(p + "Desc"), "desc");
+  mv(fld(p + "ImgFile"), "img_hide");
+  mv(fld(p + "ImgUrl"), "img_hide");
+  mv($i(p + "ImgPreviewBox"), "img_hide");
+  if (p === "ep" && $i("clearEpPhotoBtn")) mv($i("clearEpPhotoBtn").parentElement, "img_hide");
+  const dl = document.querySelector(`label[for="${p}Desc"]`);
+  if (dl) dl.textContent = "Product Description *";
+  if ($i(p + "Desc")) $i(p + "Desc").rows = 6;
+  amzLoadImgs(p, {});
+  fillAdv(p, {});
+}
+
 function normalizeHex(hex, fallback = "#c81d4e") {
   const s = String(hex || "").trim();
   if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toLowerCase();
@@ -2949,7 +3344,11 @@ function attachShadesToProduct(p) {
       finish: String(sh.finish || p.tag || `${p.c} Finish`).trim(),
       hex: normalizeHex(sh.hex, SWATCH_PALETTE[idx % SWATCH_PALETTE.length]),
       bg: p.img ? (CATEGORY_BG[p.c] || "#ffe3ec") : (p.bg || CATEGORY_BG[p.c] || "#ffe3ec"),
-      disabled: !!sh.disabled
+      disabled: !!sh.disabled || normQty(sh.qty) === 0,
+      note: String(sh.note || "").trim(),
+      isDefault: !!sh.isDefault,
+      sku: String(sh.sku || "").trim(),
+      qty: normQty(sh.qty)
     }));
     return;
   }
@@ -3022,7 +3421,8 @@ function serializeProductData(p) {
     d: p.d,
     img: p.img || "",
     customShades: Array.isArray(p.customShades) ? p.customShades : null,
-    customShadeNames: p.customShadeNames || null
+    customShadeNames: p.customShadeNames || null,
+    ...advPick(p)
   };
 }
 
@@ -3168,7 +3568,7 @@ function getSelectedShade(product) {
   const enabledShades = product.shades.filter(s => !s.disabled);
   const pool = enabledShades.length ? enabledShades : product.shades;
   const savedName = selectedShadeByProd[product.id];
-  return pool.find(s => s.name === savedName) || pool[0];
+  return pool.find(s => s.name === savedName) || pool.find(s => s.isDefault) || pool[0];
 }
 
 function copyText(text, btn) {
@@ -3336,7 +3736,7 @@ function getFilteredProducts() {
     if (activeBubble !== "All" && p.c !== activeBubble) return false;
     if (searchTerm) {
       const shadeNames = p.shades.map(s => s.name).join(" ");
-      const hay = `${p.n} ${p.c} ${p.nav} ${p.tag} ${p.offerLabel || ""} ${p.d} ${shadeNames}`.toLowerCase();
+      const hay = `${p.n} ${p.c} ${p.nav} ${p.tag} ${p.offerLabel || ""} ${p.d} ${shadeNames} ${p.brand || ""} ${p.tags || ""} ${p.sku || ""}`.toLowerCase();
       if (!hay.includes(searchTerm)) return false;
     }
     return true;
@@ -3346,6 +3746,7 @@ function getFilteredProducts() {
   else if (sortBy === "high") list = [...list].sort((a, b) => b.p - a.p);
   else if (sortBy === "rating") list = [...list].sort((a, b) => b.r - a.r);
 
+  list = [...list.filter(p => p.pinned), ...list.filter(p => !p.pinned)];
   return list;
 }
 
@@ -3445,7 +3846,7 @@ function renderDetailPage() {
     <b style="color:var(--ink)">${prod.n}</b>
   `;
 
-  const swatchesHtml = prod.shades.map(s => {
+  const swatchesHtml = prod.shades.filter(s => !(prod.shadeDisplay === "hide" && s.disabled)).map(s => {
     const isSelected = s.name === activeShade.name;
     const isOff = !!s.disabled;
     return `
@@ -3454,6 +3855,8 @@ function renderDetailPage() {
         <span class="swatch-meta">
           <span class="swatch-name">${s.name}</span>
           <span class="swatch-finish">${s.finish}</span>
+          ${s.note ? `<span class="swatch-note">${escAdv(s.note)}</span>` : ""}
+          ${(!isOff && s.qty != null && s.qty > 0 && s.qty <= 5) ? `<span class="swatch-note" style="background:#fff3cd;color:#a16207">Only ${s.qty} left</span>` : ""}
           ${isOff ? `<span class="swatch-unavail">Disabled / Sold Out</span>` : ""}
         </span>
       </button>
@@ -3464,7 +3867,7 @@ function renderDetailPage() {
   const askWaUrl = `https://wa.me/${SHOP.whatsapp}?text=${encodeURIComponent(askMsg)}`;
 
   $("#detailPanel").innerHTML = `
-    <div class="stage-wrap">
+    <div class="stage-wrap${galleryHtml(prod) ? " has-gallery" : ""}">
       <div class="detail-stage" style="background:linear-gradient(145deg, ${activeShade.bg}, ${prod.bg});box-shadow:0 12px 28px ${activeShade.hex}2b">
         <div class="stage-glow" style="background:${activeShade.hex}"></div>
         ${badge ? `<span class="badge-top ${badge.cls}">${badge.text}</span>` : ""}
@@ -3474,6 +3877,7 @@ function renderDetailPage() {
           <span>Shade: ${activeShade.name}${activeShade.disabled ? " (Disabled)" : ""}</span>
         </div>
       </div>
+      ${galleryHtml(prod)}
       <div class="stage-perks">
         <div class="perk-box"><b>100% Genuine</b>Sourced in Jammu</div>
         <div class="perk-box"><b>${availShades.length}/${prod.shades.length} Shades</b>Swatch Preview</div>
@@ -3483,11 +3887,11 @@ function renderDetailPage() {
 
     <div class="detail-info">
       <div class="detail-meta-top">
-        <span class="detail-brand">Aditya Cosmetic · ${prod.c}</span>
+        <span class="detail-brand">${escAdv(prod.brand || "Aditya Cosmetic")} · ${prod.c}</span>
         ${prod.offerLabel ? `<span class="badge-offer" style="padding:3px 9px;border-radius:99px;font-size:.74rem;font-weight:800">${prod.offerLabel}</span>` : ""}
-        ${disabledProd ? `<span class="stock-chip stock-out">Disabled Product</span>` : prod.stockStatus === "low_stock" ? `<span class="stock-chip stock-low">Low Stock · Few Left</span>` : `<span class="stock-chip stock-in">In Stock</span>`}
-        <span class="star-pill">★ ${Number(prod.r).toFixed(1)}</span>
-        <span class="rev-cnt">${prod.rev} verified ratings</span>
+        ${disabledProd ? `<span class="stock-chip stock-out">Disabled Product</span>` : (prod.stockStatus === "low_stock" || (prod.stockQty != null && prod.stockQty > 0 && prod.stockQty <= 5)) ? `<span class="stock-chip stock-low">${prod.stockQty != null && prod.stockQty > 0 && prod.stockQty <= 5 ? `Only ${prod.stockQty} Left` : "Low Stock · Few Left"}</span>` : `<span class="stock-chip stock-in">In Stock</span>`}
+        ${prod.hideRating ? "" : `<span class="star-pill">★ ${Number(prod.r).toFixed(1)}</span>`}
+        ${prod.hideRating ? "" : `<span class="rev-cnt">${prod.rev} verified ratings</span>`}
       </div>
 
       <h1 class="detail-title">${prod.n}</h1>
@@ -3496,13 +3900,13 @@ function renderDetailPage() {
       <div class="detail-price-box">
         <span class="detail-sell">${inr(prod.p)}</span>
         ${prod.mrp > prod.p ? `<span class="detail-mrp">${inr(prod.mrp)}</span>` : ""}
-        ${off > 0 ? `<span class="detail-off">${off}% OFF</span>` : ""}
+        ${off > 0 && !prod.hideOffPct ? `<span class="detail-off">${off}% OFF</span>` : ""}
         <span class="detail-tax">Inclusive of all taxes · ${prod.tag}</span>
       </div>
 
       <div class="shade-selector-box">
         <div class="shade-header">
-          <span class="shade-header-label">Choose Shade / Variant (${availShades.length} of ${prod.shades.length} Available):</span>
+          <span class="shade-header-label">${escAdv(prod.shadeLabel || (VAR_THEMES[prod.variationTheme] ? "Choose " + VAR_THEMES[prod.variationTheme] : "Choose Shade / Variant"))} (${availShades.length} of ${prod.shades.length} Available):</span>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <button type="button" class="list-toggle-all-btn${showAllShadesOnDetail ? " expanded" : ""}" data-show-all="detail-shades">
               ${showAllShadesOnDetail ? `Compact View (${prod.shades.length} Shades)` : `Show All (${prod.shades.length} Shades)`}
@@ -3521,7 +3925,7 @@ function renderDetailPage() {
       <div class="detail-specs-grid">
         <div class="detail-spec-card">
           <b>How To Apply</b>
-          <span>${guide.howToUse}</span>
+          <span>${prod.howToUse ? escAdv(prod.howToUse) : guide.howToUse}</span>
         </div>
         <div class="detail-spec-card">
           <b>Shade &amp; Match Tip</b>
@@ -3529,9 +3933,11 @@ function renderDetailPage() {
         </div>
         <div class="detail-spec-card">
           <b>Storage &amp; Care</b>
-          <span>${guide.care}</span>
+          <span>${prod.careNote ? escAdv(prod.careNote) : guide.care}</span>
         </div>
       </div>
+
+      ${advInfoHtml(prod)}
 
       <div class="detail-buy-row">
         <div class="detail-qty">
@@ -3976,7 +4382,9 @@ document.addEventListener("click", e => {
     return;
   }
   if (t.id === "detQtyInc" && currentProductId) {
-    detailQty = Math.min(20, detailQty + 1);
+    const _cp = PRODUCTS.find(p => p.id === currentProductId) || {};
+    const _cap = Math.min(20, _cp.maxQty || 20, (_cp.stockQty != null && _cp.stockQty > 0) ? _cp.stockQty : 20);
+    detailQty = Math.min(_cap, detailQty + 1);
     renderDetailPage();
     return;
   }
@@ -4340,7 +4748,11 @@ function cloneDraftShades(shades) {
     name: String(s.name || `Shade ${i + 1}`),
     finish: String(s.finish || "Matte Finish"),
     hex: normalizeHex(s.hex, SWATCH_PALETTE[i % SWATCH_PALETTE.length]),
-    disabled: !!s.disabled
+    disabled: !!s.disabled,
+    note: String(s.note || ""),
+    isDefault: !!s.isDefault,
+    sku: String(s.sku || ""),
+    qty: normQty(s.qty)
   }));
 }
 
@@ -4357,19 +4769,25 @@ function renderShadeEditorUI(containerId, prefix, draftList) {
 
   const enabledCount = draftList.filter(s => !s.disabled).length;
   const rowsHtml = draftList.map((s, idx) => `
-    <div class="shade-item-row${s.disabled ? " is-disabled" : ""}" data-shade-idx="${idx}">
-      <input type="color" value="${normalizeHex(s.hex)}" data-sh-color="${prefix}__${idx}" title="Pick shade color">
-      <input type="text" value="${s.name.replace(/"/g, "&quot;")}" placeholder="Shade name" data-sh-name="${prefix}__${idx}">
-      <input type="text" value="${s.finish.replace(/"/g, "&quot;")}" placeholder="Finish / type" data-sh-finish="${prefix}__${idx}">
+    <div class="shade-item-row${s.disabled ? " is-disabled" : ""}${s.isDefault ? " is-default" : ""}" data-shade-idx="${idx}">
+      <input type="color" value="${normalizeHex(s.hex)}" data-sh-color="${prefix}__${idx}" title="Pick colour">
+      <input type="text" value="${escAdv(s.name)}" placeholder="Name" data-sh-name="${prefix}__${idx}">
+      <input type="text" value="${escAdv(s.finish)}" placeholder="Finish / size" data-sh-finish="${prefix}__${idx}">
+      <input type="text" value="${escAdv(s.sku || "")}" placeholder="SKU" data-sh-sku="${prefix}__${idx}">
+      <input type="number" min="0" value="${s.qty == null ? "" : s.qty}" placeholder="∞" data-sh-qty="${prefix}__${idx}" title="Stock for this variation (blank = unlimited, 0 = sold out)">
+      <input type="text" value="${escAdv(s.note || "")}" placeholder="Badge" data-sh-note="${prefix}__${idx}">
       <span style="font-size:.72rem;font-family:monospace;font-weight:700;color:var(--mute)">${normalizeHex(s.hex)}</span>
       <div class="shade-row-actions">
-        <button type="button" class="shade-toggle-btn${s.disabled ? " off" : ""}" data-sh-toggle="${prefix}__${idx}">
-          ${s.disabled ? "Disabled" : "Enabled"}
-        </button>
-        <button type="button" class="shade-rm-btn" data-sh-rm="${prefix}__${idx}" title="Remove shade">✕</button>
+        <button type="button" class="shade-mini-btn" data-sh-act="${prefix}__${idx}__up" title="Move up">▲</button>
+        <button type="button" class="shade-mini-btn" data-sh-act="${prefix}__${idx}__down" title="Move down">▼</button>
+        <button type="button" class="shade-mini-btn${s.isDefault ? " on" : ""}" data-sh-act="${prefix}__${idx}__def" title="Pre-select for shoppers">${s.isDefault ? "★" : "☆"}</button>
+        <button type="button" class="shade-mini-btn" data-sh-act="${prefix}__${idx}__dup" title="Duplicate">⧉</button>
+        <button type="button" class="shade-toggle-btn${s.disabled ? " off" : ""}" data-sh-toggle="${prefix}__${idx}">${s.disabled ? "Disabled" : "Enabled"}</button>
+        <button type="button" class="shade-rm-btn" data-sh-rm="${prefix}__${idx}" title="Remove">✕</button>
       </div>
     </div>
   `).join("");
+  const varHead = `<div class="var-head"><span></span><span>Name</span><span>Finish / Size</span><span>SKU</span><span>Stock</span><span>Badge</span><span>Hex</span><span>Actions</span></div>`;
 
   box.innerHTML = `
     <div class="shade-editor-hdr">
@@ -4390,8 +4808,19 @@ function renderShadeEditorUI(containerId, prefix, draftList) {
       <button type="button" class="shade-add-btn" id="${prefix}AddShadeBtn">+ Add Shade</button>
     </div>
 
+    <div class="shade-bulk-bar">
+      <span class="lbl">Bulk:</span>
+      <button type="button" class="shade-mini-btn" data-sh-bulk="${prefix}__enable">Enable all</button>
+      <button type="button" class="shade-mini-btn" data-sh-bulk="${prefix}__disable">Disable all</button>
+      <button type="button" class="shade-mini-btn" data-sh-bulk="${prefix}__invert">Invert</button>
+      <button type="button" class="shade-mini-btn" data-sh-bulk="${prefix}__sort">Sort A→Z</button>
+      <button type="button" class="shade-mini-btn" data-sh-bulk="${prefix}__purge">Remove disabled</button>
+      <input type="text" id="${prefix}MultiNames" placeholder="Quick add: Ruby, Rose, Plum" style="flex:1;min-width:140px;padding:4px 8px;border:1px solid var(--line);border-radius:6px;font-size:.74rem;background:var(--surface);color:var(--ink)">
+      <button type="button" class="shade-mini-btn" data-sh-bulk="${prefix}__multi">Add all</button>
+    </div>
+
     <div class="shade-items-list" id="${prefix}ShadeList">
-      ${rowsHtml || `<div style="font-size:.78rem;color:var(--mute);padding:6px">No shades added yet. Add a shade above or reset from category.</div>`}
+      ${rowsHtml ? varHead : ""}${rowsHtml || `<div style="font-size:.78rem;color:var(--mute);padding:6px">No shades added yet. Add a shade above or reset from category.</div>`}
     </div>
   `;
 
@@ -4492,11 +4921,12 @@ function renderAllProductsManagerList() {
             <strong>${prod.n}</strong>
             <span style="font-size:.7rem;font-weight:700;padding:1px 6px;border-radius:4px;margin-left:5px;background:${prod.isCustom ? "var(--soft-pink)" : "var(--bg)"};color:${prod.isCustom ? "var(--pink)" : "var(--mute)"}">${prod.isCustom ? "Custom" : "Catalog"}</span>
             ${dis ? `<span class="stock-chip stock-out" style="display:inline-flex;margin-left:4px">Disabled</span>` : ""}
-            <div style="color:var(--mute);font-size:.78rem">${prod.c} · ${inr(prod.p)} <span style="text-decoration:line-through">${inr(prod.mrp)}</span> · ${activeShadesCnt}/${prod.shades.length} shades active</div>
+            <div style="color:var(--mute);font-size:.78rem">${prod.c} · ${inr(prod.p)} <span style="text-decoration:line-through">${inr(prod.mrp)}</span> · ${activeShadesCnt}/${prod.shades.length} shades active${prod.sku ? ` · SKU ${escAdv(prod.sku)}` : ""}${prod.stockQty != null ? ` · Qty ${prod.stockQty}` : ""}${prod.pinned ? " · 📌 Pinned" : ""}</div>
           </div>
         </div>
         <div class="prod-row-btns">
           <button type="button" class="edit-prod-btn" data-edit-prod="${prod.id}">✏️ Edit</button>
+          <button type="button" class="quick-toggle-btn${dis ? " off" : ""}" data-quick-toggle="${prod.id}" title="Show or hide this product from shoppers">${dis ? "Enable" : "Disable"}</button>
           <button type="button" class="dup-prod-btn" data-dup-prod="${prod.id}">Duplicate</button>
           ${prod.isCustom ? `<button type="button" class="del-custom-btn" data-del-custom="${prod.id}">Delete</button>` : ""}
         </div>
@@ -4538,6 +4968,8 @@ function populateEditProductForm() {
   $("#epErrMsg").textContent = "";
   $("#epOkMsg").textContent = "";
 
+  fillAdv("ep", prod);
+  amzLoadImgs("ep", prod);
   epDraftShades = cloneDraftShades(prod.shades);
   renderShadeEditorUI("#epShadeEditor", "ep", epDraftShades);
   updateEditImagePreview(prod);
@@ -4811,7 +5243,11 @@ $("#saveNewProdBtn").onclick = () => {
       name: String(s.name || "").trim(),
       finish: String(s.finish || "").trim() || "Signature Finish",
       hex: normalizeHex(s.hex, SWATCH_PALETTE[i % SWATCH_PALETTE.length]),
-      disabled: !!s.disabled
+      disabled: !!s.disabled,
+      note: String(s.note || "").trim(),
+      isDefault: !!s.isDefault,
+      sku: String(s.sku || "").trim(),
+      qty: normQty(s.qty)
     }))
     .filter(s => s.name);
   const tag = $("#npShadeTag").value.trim() || (cleanShades.length ? `${cleanShades.length} Shades` : "New Arrival");
@@ -4851,6 +5287,7 @@ $("#saveNewProdBtn").onclick = () => {
     customShadeNames: null,
     isCustom: true
   };
+  applyAdv(newProd, "np");
   attachShadesToProduct(newProd);
   PRODUCTS.unshift(newProd);
   saveCustomProducts();
@@ -4870,6 +5307,8 @@ $("#saveNewProdBtn").onclick = () => {
   $("#npImgUrl").value = "";
   $("#npBest").checked = false;
   $("#npDisabled").checked = false;
+  fillAdv("np", {});
+  amzLoadImgs("np", {});
   uploadedImageDataUrl = "";
   npDraftShades = cloneDraftShades(getDefaultShadesForCategory(c, "", CATEGORY_BG[c]));
   renderShadeEditorUI("#npShadeEditor", "np", npDraftShades);
@@ -4957,7 +5396,11 @@ $("#saveEditProdBtn").onclick = () => {
       name: String(s.name || "").trim(),
       finish: String(s.finish || "").trim() || "Signature Finish",
       hex: normalizeHex(s.hex, SWATCH_PALETTE[i % SWATCH_PALETTE.length]),
-      disabled: !!s.disabled
+      disabled: !!s.disabled,
+      note: String(s.note || "").trim(),
+      isDefault: !!s.isDefault,
+      sku: String(s.sku || "").trim(),
+      qty: normQty(s.qty)
     }))
     .filter(s => s.name);
   const tag = $("#epShadeTag").value.trim() || (cleanShades.length ? `${cleanShades.length} Shades` : prod.tag);
@@ -5000,6 +5443,7 @@ $("#saveEditProdBtn").onclick = () => {
     prod.img = urlVal;
   }
 
+  applyAdv(prod, "ep");
   persistProduct(prod);
 
   renderGrid();
@@ -5097,6 +5541,166 @@ $("#updatePinBtn").onclick = () => {
   $("#pinOkMsg").style.color = "var(--ok)";
   $("#pinOkMsg").textContent = "Owner PIN updated successfully!";
 };
+
+// ===== Owner Studio v2 handlers =====
+(function () {
+  const ctxOf = prefix => ({
+    list: prefix === "np" ? npDraftShades : epDraftShades,
+    sel: prefix === "np" ? "#npShadeEditor" : "#epShadeEditor"
+  });
+
+  document.addEventListener("input", e => {
+    const raw = e.target.getAttribute && e.target.getAttribute("data-sh-note");
+    if (raw === null || raw === undefined) return;
+    const [p, i] = raw.split("__");
+    const c = ctxOf(p);
+    if (c.list[Number(i)]) c.list[Number(i)].note = e.target.value;
+  });
+
+  document.addEventListener("click", e => {
+    const act = e.target.closest("[data-sh-act]");
+    if (act) {
+      const [p, iStr, action] = act.dataset.shAct.split("__");
+      const { list, sel } = ctxOf(p);
+      const i = Number(iStr);
+      const item = list[i];
+      if (!item) return;
+      if (action === "up" && i > 0) { [list[i - 1], list[i]] = [list[i], list[i - 1]]; }
+      else if (action === "down" && i < list.length - 1) { [list[i + 1], list[i]] = [list[i], list[i + 1]]; }
+      else if (action === "dup") {
+        list.splice(i + 1, 0, { ...item, id: `${p}-${Date.now()}-${list.length}`, name: `${item.name} Copy`, isDefault: false });
+      } else if (action === "def") {
+        const was = !!item.isDefault;
+        list.forEach(s => { s.isDefault = false; });
+        item.isDefault = !was;
+      }
+      renderShadeEditorUI(sel, p, list);
+      return;
+    }
+
+    const bulk = e.target.closest("[data-sh-bulk]");
+    if (bulk) {
+      const [p, action] = bulk.dataset.shBulk.split("__");
+      const { list, sel } = ctxOf(p);
+      if (action === "enable") list.forEach(s => { s.disabled = false; });
+      else if (action === "disable") list.forEach(s => { s.disabled = true; });
+      else if (action === "invert") list.forEach(s => { s.disabled = !s.disabled; });
+      else if (action === "sort") list.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+      else if (action === "purge") {
+        for (let k = list.length - 1; k >= 0; k--) if (list[k].disabled) list.splice(k, 1);
+      }
+      renderShadeEditorUI(sel, p, list);
+      return;
+    }
+
+    const qt = e.target.closest("[data-quick-toggle]");
+    if (qt && ownerUnlocked) {
+      const prod = PRODUCTS.find(x => x.id === Number(qt.dataset.quickToggle));
+      if (!prod) return;
+      if (isProductDisabled(prod)) { prod.disabled = false; prod.stockStatus = "in_stock"; }
+      else { prod.disabled = true; prod.stockStatus = "out_of_stock"; }
+      persistProduct(prod);
+      renderGrid();
+      renderAllProductsManagerList();
+      if (editingProductId === prod.id) populateEditProductForm();
+      if (currentProductId === prod.id) renderDetailPage();
+    }
+  });
+
+  // generic per-variation inputs
+  document.addEventListener("input", e => {
+    const t = e.target;
+    if (!t.getAttribute) return;
+    [["data-sh-sku", "sku"], ["data-sh-qty", "qty"]].forEach(([attr, field]) => {
+      const raw = t.getAttribute(attr);
+      if (!raw) return;
+      const [p, i] = raw.split("__");
+      const c = ctxOf(p);
+      const item = c.list[Number(i)];
+      if (item) item[field] = field === "qty" ? normQty(t.value) : t.value;
+    });
+  });
+
+  // multi-add variations
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-sh-bulk$='__multi']");
+    if (!b) return;
+    const p = b.dataset.shBulk.split("__")[0];
+    const inp = document.getElementById(`${p}MultiNames`);
+    const names = (inp ? inp.value : "").split(",").map(x => x.trim()).filter(Boolean);
+    if (!names.length) return;
+    const { list, sel } = ctxOf(p);
+    names.forEach(nm => list.push({ id: `${p}-${Date.now()}-${list.length}`, name: nm, finish: "Signature Finish", hex: SWATCH_PALETTE[list.length % SWATCH_PALETTE.length], disabled: false, note: "", isDefault: false, sku: "", qty: null }));
+    renderShadeEditorUI(sel, p, list);
+  }, true);
+
+  // tabs
+  document.addEventListener("click", e => {
+    const tab = e.target.closest("[data-amz-tab]");
+    if (!tab) return;
+    const [p, id] = tab.dataset.amzTab.split("__");
+    const root = document.getElementById(`${p}Amz`);
+    root.querySelectorAll(".amz-tab").forEach(b => b.classList.toggle("on", b === tab));
+    root.querySelectorAll(".amz-pane").forEach(pn => pn.classList.toggle("on", pn.dataset.amzPane === `${p}__${id}`));
+  });
+
+  // image manager
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.matches && t.matches("[data-img-file]")) {
+      amzAddImages(t.dataset.imgFile, t.files);
+      t.value = "";
+    }
+  });
+  document.addEventListener("click", e => {
+    const act = e.target.closest("[data-img-act]");
+    if (act) {
+      const [p, iStr, a] = act.dataset.imgAct.split("__");
+      const arr = amzImgs[p], i = Number(iStr);
+      if (a === "rm") arr.splice(i, 1);
+      else if (a === "left" && i > 0) [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
+      else if (a === "right" && i < arr.length - 1) [arr[i + 1], arr[i]] = [arr[i], arr[i + 1]];
+      else if (a === "main" && i > 0) arr.unshift(arr.splice(i, 1)[0]);
+      amzRenderImgs(p); amzSyncImgs(p); amzScore(p);
+      return;
+    }
+    const addUrl = e.target.closest("[data-img-addurl]");
+    if (addUrl) {
+      const p = addUrl.dataset.imgAddurl;
+      const inp = document.getElementById(`${p}ImgUrlAdd`);
+      const u = (inp ? inp.value : "").trim();
+      if (/^https?:\/\//i.test(u) && amzImgs[p].length < AMZ_MAX_IMGS) {
+        amzImgs[p].push(u);
+        amzRenderImgs(p); amzSyncImgs(p); amzScore(p);
+      }
+    }
+  });
+  document.addEventListener("dragover", e => {
+    const z = e.target.closest && e.target.closest("[data-img-drop]");
+    if (z) { e.preventDefault(); z.classList.add("drag"); }
+  });
+  document.addEventListener("dragleave", e => {
+    const z = e.target.closest && e.target.closest("[data-img-drop]");
+    if (z) z.classList.remove("drag");
+  });
+  document.addEventListener("drop", e => {
+    const z = e.target.closest && e.target.closest("[data-img-drop]");
+    if (!z) return;
+    e.preventDefault();
+    z.classList.remove("drag");
+    amzAddImages(z.dataset.imgDrop, e.dataTransfer && e.dataTransfer.files);
+  });
+
+  // live listing-quality score
+  const rescore = e => {
+    const root = e.target.closest && e.target.closest(".amz");
+    if (root) setTimeout(() => amzScore(root.id.startsWith("np") ? "np" : "ep"), 0);
+  };
+  document.addEventListener("input", rescore);
+  document.addEventListener("click", rescore);
+
+  ["np", "ep"].forEach(amzBuild);
+})();
 
 refreshOwnerButtons();
 renderNavAndBubbles();

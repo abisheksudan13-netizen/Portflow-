@@ -2352,8 +2352,8 @@ footer strong{color:var(--pink)}
 <footer>
   <strong>ADITYA COSMETIC</strong> · Jammu · 100% Authentic Beauty Products · WhatsApp Orders &amp; Payment Screenshots: <strong>+91 9797787911</strong>
   <div class="footer-owner-bar">
-    <button type="button" class="owner-subtle-btn" id="ownerStudioBtn">🔐 Owner Studio</button>
-    <button type="button" class="owner-subtle-btn" id="lockOwnerBtn" style="display:none">Lock Owner Mode</button>
+    <button type="button" class="owner-subtle-btn" id="ownerStudioBtn" aria-label="Owner">•</button>
+    <button type="button" class="owner-subtle-btn" id="lockOwnerBtn" style="display:none" aria-label="Lock">lock</button>
   </div>
 </footer>
 
@@ -2370,12 +2370,12 @@ footer strong{color:var(--pink)}
       <div class="d-card" id="ownerLoginBox" style="margin-bottom:0">
         <div class="d-card-title"><span>Store Owner Authentication</span></div>
         <div class="pin-hint-box">
-          <strong>Owner PIN:</strong> Enter your PIN (default <code>2026</code>) to unlock adding products with photos, editing existing products, managing shades/colors, and disabling items.
+          <strong>Owner access only.</strong> Enter your private passcode to manage products, photos, shades and stock.
         </div>
         <div class="fld">
           <label for="ownerPinInput">Owner PIN / Passcode *</label>
           <div class="pin-input-row">
-            <input id="ownerPinInput" type="password" placeholder="Enter owner PIN (e.g. 2026)" autocomplete="off">
+            <input id="ownerPinInput" type="password" placeholder="Enter owner passcode" autocomplete="off">
             <button type="button" class="show-pin-btn" id="togglePinVisBtn">Show PIN</button>
           </div>
         </div>
@@ -2656,8 +2656,8 @@ footer strong{color:var(--pink)}
           <div id="allProdList"></div>
         </div>
 
-        <!-- Change Owner PIN -->
-        <div class="d-card" style="margin-bottom:0">
+        <!-- Change Owner PIN (disabled) -->
+        <div class="d-card" style="margin-bottom:0;display:none">
           <div class="d-card-title"><span>Change Owner PIN</span></div>
           <div class="owner-grid-2" style="align-items:end">
             <div class="fld" style="margin-bottom:0">
@@ -2756,7 +2756,7 @@ const SHOP = {
   bank: "A/C Name: Aditya Cosmetic | UPI/PhonePe/GPay: 9797787911",
   cod: 30,                        // Extra Cash on Delivery charge in ₹ (set 0 for free COD)
   freeShipThreshold: 999,         // Free shipping & promo threshold in ₹
-  defaultPin: "2026"              // Default Owner Studio PIN (changeable after login)
+  // Owner passcode is NOT stored here (only a salted hash, see OWNER_AUTH below)
 };
 
 const PROMO_CODES = {
@@ -3094,19 +3094,22 @@ function persistProduct(prod) {
   else saveProductOverrides();
 }
 
-function getOwnerPin() {
-  try {
-    return localStorage.getItem("ac_owner_pin") || SHOP.defaultPin;
-  } catch (e) {
-    return SHOP.defaultPin;
-  }
+// Owner passcode check: salted PBKDF2-SHA256 hash only; the real passcode is never in this file.
+const OWNER_AUTH = { salt: "3afe06102b7f950767ffe3b250cf258b", iter: 200000, hash: "0b02d361ff5e409a8e117c3bcc23e0d8ef560c8ecae0ab2bd0ae8e2ea303fa10" };
+function hexToBytes(h){ const a=new Uint8Array(h.length/2); for(let i=0;i<a.length;i++) a[i]=parseInt(h.substr(i*2,2),16); return a; }
+async function ownerPassOk(entered){
+  try{
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(entered), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits({name:"PBKDF2", hash:"SHA-256", salt:hexToBytes(OWNER_AUTH.salt), iterations:OWNER_AUTH.iter}, key, 256);
+    const got = Array.from(new Uint8Array(bits)).map(b=>b.toString(16).padStart(2,"0")).join("");
+    let diff = got.length ^ OWNER_AUTH.hash.length;
+    for(let i=0;i<got.length;i++) diff |= got.charCodeAt(i) ^ OWNER_AUTH.hash.charCodeAt(i);
+    return diff === 0;
+  }catch(e){ return false; }
 }
-
-function setOwnerPin(pin) {
-  try {
-    localStorage.setItem("ac_owner_pin", pin);
-  } catch (e) {}
-}
+function getLockInfo(){ try{ return JSON.parse(localStorage.getItem("ac_owner_lock")||"{}"); }catch(e){ return {}; } }
+function setLockInfo(o){ try{ localStorage.setItem("ac_owner_lock", JSON.stringify(o)); }catch(e){} }
+function setOwnerPin(){ /* disabled: passcode is fixed in the hashed config */ }
 
 loadProductOverrides();
 loadCustomProducts();
@@ -4436,7 +4439,7 @@ function refreshOwnerButtons() {
   const lockBtn = $("#lockOwnerBtn");
   if (ownerUnlocked) {
     if (btn) {
-      btn.textContent = "🔓 Owner Studio (Unlocked)";
+      btn.textContent = "◦";
       btn.classList.add("unlocked");
     }
     if (hdrBtn) hdrBtn.classList.add("unlocked");
@@ -4444,7 +4447,7 @@ function refreshOwnerButtons() {
     if (lockBtn) lockBtn.style.display = "inline-block";
   } else {
     if (btn) {
-      btn.textContent = "🔐 Owner Studio";
+      btn.textContent = "•";
       btn.classList.remove("unlocked");
     }
     if (hdrBtn) hdrBtn.classList.remove("unlocked");
@@ -4656,12 +4659,19 @@ $("#ownerPinInput").addEventListener("keydown", e => {
   if (e.key === "Enter") $("#ownerLoginBtn").click();
 });
 
-$("#ownerLoginBtn").onclick = () => {
+$("#ownerLoginBtn").onclick = async () => {
+  const errEl = $("#ownerLoginErr");
+  const info = getLockInfo();
+  if (info.until && Date.now() < info.until) {
+    errEl.textContent = "Too many wrong attempts. Try again in " + Math.ceil((info.until - Date.now())/60000) + " min.";
+    return;
+  }
   const entered = ($("#ownerPinInput").value || "").trim();
-  const expected = String(getOwnerPin()).trim();
-  if (entered && entered === expected) {
+  const ok = entered ? await ownerPassOk(entered) : false;
+  if (ok) {
+    setLockInfo({});
     ownerUnlocked = true;
-    $("#ownerLoginErr").textContent = "";
+    errEl.textContent = "";
     $("#ownerPinInput").value = "";
     refreshOwnerButtons();
     renderGrid();
@@ -4671,7 +4681,15 @@ $("#ownerLoginBtn").onclick = () => {
     populateEditProductForm();
     renderAllProductsManagerList();
   } else {
-    $("#ownerLoginErr").textContent = "Invalid Owner PIN. Default PIN is 2026.";
+    const fails = (info.fails || 0) + 1;
+    if (fails >= 5) {
+      setLockInfo({ fails: 0, until: Date.now() + 10*60*1000 });
+      errEl.textContent = "Too many wrong attempts. Locked for 10 minutes.";
+    } else {
+      setLockInfo({ fails: fails });
+      errEl.textContent = "Incorrect passcode. " + (5 - fails) + " attempt(s) left.";
+    }
+    $("#ownerPinInput").value = "";
   }
 };
 
@@ -5646,5 +5664,12 @@ syncViewWithHash();
   });
 })();
 </script>
+<style>
+/* Owner access: hidden from customers, tiny and faint at the very bottom */
+#hdrOwnerBtn{display:none !important}
+.footer-owner-bar{display:flex !important;justify-content:center !important;gap:8px !important;margin:6px 0 0 !important;padding:0 !important}
+#ownerStudioBtn,#lockOwnerBtn{background:none !important;border:0 !important;box-shadow:none !important;color:var(--mute) !important;opacity:.18 !important;font-size:.55rem !important;line-height:1 !important;padding:8px 14px !important;min-width:0 !important;width:auto !important}
+#ownerStudioBtn:hover,#lockOwnerBtn:hover{opacity:.6 !important}
+</style>
 </body>
 </html>

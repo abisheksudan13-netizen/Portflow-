@@ -5495,6 +5495,109 @@ syncViewWithHash();
   }
 })();
 </script>
+
+<!-- ===== Step-by-step checkout (add-on; does not change existing code) ===== -->
+<style>
+.wiz-hide{display:none !important}
+#checkoutSteps[data-cur="1"] #stepInd1,
+#checkoutSteps[data-cur="2"] #stepInd2,
+#checkoutSteps[data-cur="3"] #stepInd3,
+#checkoutSteps[data-cur="4"] #stepInd4{box-shadow:0 0 0 2px var(--pink);border-color:var(--pink);cursor:pointer}
+#checkoutSteps .co-step{cursor:pointer}
+.wiz-nav{display:flex;gap:10px;margin:16px 0 8px}
+.wiz-nav button{flex:1;padding:13px 14px;font-size:.95rem;border-radius:10px;font-weight:800}
+.wiz-nav .wiz-back{background:var(--surface);color:var(--pink);border:1.5px solid var(--pink)}
+.wiz-nav .wiz-next{background:var(--pink);color:#fff;border:0;box-shadow:0 4px 14px rgba(252,39,121,.3)}
+.wiz-err{color:#b91c1c;font-size:.84rem;font-weight:700;margin:8px 0 0}
+</style>
+<script>
+(function () {
+  var cur = 1;
+  var view = document.getElementById("checkoutView");
+  var stepsBar = document.getElementById("checkoutSteps");
+  if (!view || !stepsBar) return;
+  var layout = view.querySelector(".checkout-layout");
+  var cols = layout ? layout.querySelectorAll(":scope > .co-col") : [];
+  if (cols.length < 2) return;
+  var L = cols[0].children, R = cols[1].children;
+  // which step each card belongs to (0 = always visible)
+  var map = [
+    [L[0], 1], [L[1], 1], [L[2], 2], [L[3], 3],
+    [R[0], 0], [R[1], 4], [R[2], 4]
+  ];
+
+  var nav = document.createElement("div");
+  nav.className = "wiz-nav";
+  nav.innerHTML = '<button type="button" class="wiz-back">← Back</button><button type="button" class="wiz-next">Next →</button>';
+  var err = document.createElement("div");
+  err.className = "wiz-err";
+  layout.parentNode.insertBefore(nav, layout.nextSibling);
+  nav.parentNode.insertBefore(err, nav.nextSibling);
+  var backBtn = nav.querySelector(".wiz-back");
+  var nextBtn = nav.querySelector(".wiz-next");
+
+  function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ""; }
+
+  function hasItems() {
+    try { return getValidCartEntries().length > 0; } catch (e) { return true; }
+  }
+
+  function validate(step) {
+    if (step === 1 && !hasItems()) return "Your bag is empty. Please add a product first.";
+    if (step === 2) {
+      if (!val("coName") || !/^\+?[0-9\s-]{10,15}$/.test(val("coPhone")) || !val("coCityPin") || !val("coAddr"))
+        return "Please enter your name, valid 10-digit WhatsApp number, city & pincode and address.";
+    }
+    return "";
+  }
+
+  function render() {
+    map.forEach(function (m) {
+      if (!m[0]) return;
+      m[0].classList.toggle("wiz-hide", m[1] !== 0 && m[1] !== cur);
+    });
+    stepsBar.setAttribute("data-cur", cur);
+    backBtn.style.display = cur === 1 ? "none" : "";
+    nextBtn.style.display = cur === 4 ? "none" : "";
+    nextBtn.textContent = cur === 3 ? "Review Order →" : "Next →";
+    err.textContent = "";
+    var top = stepsBar.getBoundingClientRect().top + window.pageYOffset - 110;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+
+  function go(n) {
+    if (n > cur) {
+      for (var i = cur; i < n; i++) {
+        var m = validate(i);
+        if (m) { cur = i; render(); err.textContent = m; return; }
+      }
+    }
+    cur = Math.max(1, Math.min(4, n));
+    render();
+  }
+
+  nextBtn.addEventListener("click", function () {
+    var m = validate(cur);
+    if (m) { err.textContent = m; return; }
+    go(cur + 1);
+  });
+  backBtn.addEventListener("click", function () { go(cur - 1); });
+  [1, 2, 3, 4].forEach(function (n) {
+    var el = document.getElementById("stepInd" + n);
+    if (el) el.addEventListener("click", function () { go(n); });
+  });
+
+  // start at step 1 each time the checkout page is opened
+  var wasActive = view.classList.contains("active");
+  new MutationObserver(function () {
+    var now = view.classList.contains("active");
+    if (now && !wasActive) { cur = 1; render(); window.scrollTo(0, 0); }
+    wasActive = now;
+  }).observe(view, { attributes: true, attributeFilter: ["class"] });
+
+  render();
+  window.scrollTo(0, 0);
+})();
+</script>
 </body>
 </html>
-

@@ -6639,5 +6639,213 @@ syncViewWithHash();
 #ownerStudioBtn,#lockOwnerBtn{background:none !important;border:0 !important;box-shadow:none !important;color:var(--mute) !important;opacity:.18 !important;font-size:.55rem !important;line-height:1 !important;padding:8px 14px !important;min-width:0 !important;width:auto !important}
 #ownerStudioBtn:hover,#lockOwnerBtn:hover{opacity:.6 !important}
 </style>
+<!-- ===== Amazon-style product pictures (add-on; does not change existing code) ===== -->
+<style>
+.pic-box img.prod-img.prod-img{object-fit:contain !important;background:#fff}
+.pic-box:has(img.prod-img){background:#fff !important}
+.detail-stage.detail-stage{height:auto !important;aspect-ratio:1/1;background:#fff !important;touch-action:pan-y}
+.detail-stage.detail-stage img.stage-img{object-fit:contain !important;position:absolute !important;inset:0;padding:6px 6px 48px;cursor:zoom-in}
+.detail-stage .stage-glow{display:none}
+.ac-count{position:absolute;right:10px;top:10px;z-index:3;background:rgba(0,0,0,.65);color:#fff;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:99px}
+.stage-wrap .gallery-row.gallery-row{overflow-x:auto}
+.stage-wrap .gallery-row.gallery-row img{width:58px;height:58px;object-fit:contain;flex:0 0 auto}
+#acZoom{position:fixed;inset:0;z-index:99999;background:#fff;display:none;flex-direction:column}
+#acZoom.open{display:flex}
+#acZoom .z-top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#191919;font-weight:800}
+#acZoom button{border:1px solid #ddd;background:#fff;color:#191919;border-radius:10px;font-size:1.2rem;font-weight:800;padding:8px 18px;cursor:pointer}
+#acZoom .z-area{flex:1;min-height:0;overflow:auto;display:flex}
+#acZoom .z-area img{margin:auto;width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#acZoom .z-area img.big{width:220%;height:auto;max-width:none;cursor:zoom-out}
+#acZoom .z-nav{display:flex;justify-content:center;gap:16px;padding:12px}
+</style>
+<script>
+(function () {
+  var X = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); };
+  var KIND = {1:"lipstick",2:"gloss",3:"balm",4:"pump",5:"compact",6:"palette4",7:"pencil",8:"mascara",9:"palette12",10:"dropper",11:"tube",12:"tube",13:"oil",14:"nails",15:"spray",16:"dropper",17:"jar",18:"perfume",19:"jar",20:"box"};
+  var BYCAT = {Lips:"lipstick",Face:"compact",Eyes:"palette4",Skincare:"jar",Hair:"oil",Nails:"nails",Fragrance:"perfume",Bridal:"box"};
+
+  function r(x, y, w, h, f, rx, extra) { return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+f+'" '+(extra||"")+'/>'; }
+  function c(x, y, rad, f, extra) { return '<circle cx="'+x+'" cy="'+y+'" r="'+rad+'" fill="'+f+'" '+(extra||"")+'/>'; }
+  function t(x, y, s, size, o) {
+    o = o || {};
+    return '<text x="'+x+'" y="'+y+'" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+(o.w||400)+'" fill="'+(o.f||"#222")+'" text-anchor="'+(o.a||"middle")+'">'+X(s)+'</text>';
+  }
+  function wrap(s, max) {
+    var out = [], line = "";
+    String(s || "").split(/\s+/).forEach(function (w) {
+      if (line && (line + " " + w).length > max) { out.push(line); line = w; } else line = line ? line + " " + w : w;
+    });
+    if (line) out.push(line);
+    return out;
+  }
+  function para(s, y, max, size, lines) {
+    return wrap(s, max).slice(0, lines || 5).map(function (l, i) { return t(300, y + i * size * 1.45, l, size); }).join("");
+  }
+  function label(x, y, w, prod) {
+    var words = wrap(prod.n, Math.max(9, Math.floor(w / 11))).slice(0, 3);
+    return r(x, y, w, 34 + words.length * 22, "#fff", 6, 'opacity=".94"') + t(x + w / 2, y + 20, "ADITYA", 12, {w:800, f:"#e80071"}) +
+      words.map(function (l, i) { return t(x + w / 2, y + 44 + i * 22, l, 16, {w:700}); }).join("");
+  }
+  function pack(kind, hex, prod) {
+    var dark = "#2b2b2f", gold = "#d4a63a", s = "", i;
+    switch (kind) {
+      case "lipstick": return '<path d="M255 270V150Q258 105 345 82V270Z" fill="'+hex+'"/>' + r(245,265,110,75,gold,6) + r(230,335,140,160,dark,10) + label(238,370,124,prod);
+      case "gloss": return r(265,80,70,150,dark,12) + r(240,225,120,270,hex,22) + label(250,300,100,prod);
+      case "balm": return r(250,140,100,80,hex,40) + r(235,205,130,40,gold,6) + r(225,240,150,255,"#f4b6c8",16) + label(237,300,126,prod);
+      case "pump": return r(255,90,70,22,dark,6) + r(285,105,30,55,dark,3) + r(260,155,80,35,gold,5) + r(200,185,200,310,hex,34) + label(225,285,150,prod);
+      case "compact": return c(300,185,120,dark) + c(300,185,100,"#dfe8ee") + c(300,375,135,dark) + c(300,375,108,hex) + label(225,340,150,prod);
+      case "palette4": case "palette12":
+        var n = kind === "palette4" ? 4 : 12, cols = n === 4 ? 2 : 4, cw = n === 4 ? 150 : 80, ch = n === 4 ? 120 : 76;
+        s = r(115,120,370,330,dark,22);
+        for (i = 0; i < n; i++) {
+          var sh = prod.shades[i % prod.shades.length];
+          s += r(300 - cols * (cw + 10) / 2 + (i % cols) * (cw + 10) + 5, 140 + Math.floor(i / cols) * (ch + 10), cw, ch, sh.hex, 10, 'opacity="'+(1 - Math.floor(i / prod.shades.length) * .35)+'"');
+        }
+        return s + t(300,432,prod.n,20,{w:700, f:"#fff"});
+      case "pencil": return '<g transform="rotate(35 300 290)"><path d="M275 130L300 70L325 130Z" fill="#e8c9a0"/><path d="M290 95L300 70L310 95Z" fill="'+hex+'"/>' + r(275,128,50,330,dark) + r(275,455,50,45,gold,8) + t(300,300,"ADITYA",18,{w:800, f:"#fff"}) + '</g>';
+      case "mascara": return '<g transform="rotate(-8 300 290)">' + r(175,90,60,170,dark,14) + r(201,255,8,190,"#555") + [0,1,2,3,4,5,6,7,8].map(function (k) { return r(185,380+k*8,40,4,hex,2); }).join("") + '</g>' + r(300,110,100,385,dark,28) + label(306,260,88,prod);
+      case "dropper": return r(275,70,50,60,dark,24) + r(250,120,100,55,gold,8) + r(210,170,180,325,hex,36,'opacity=".9"') + label(228,285,144,prod);
+      case "tube": return '<path d="M210 100H390L360 440H240Z" fill="'+hex+'"/>' + r(210,92,180,22,hex,3) + r(240,435,120,60,dark,10) + label(237,200,126,prod);
+      case "oil": return r(268,80,64,70,gold,8) + r(280,145,40,40,hex) + r(215,180,170,315,hex,55,'opacity=".88"') + label(233,285,134,prod);
+      case "nails": for (i = 0; i < 3; i++) { var x = 135 + i * 120; s += r(x+28,190,34,130,dark,8) + r(x,310,90,140,prod.shades[i % prod.shades.length].hex,22); } return s + label(215,110,170,prod).replace(/y="110"/,'y="105"');
+      case "spray": return r(260,95,80,30,dark,6) + r(335,102,35,10,dark,3) + r(270,122,60,55,gold,5) + r(225,175,150,320,hex,30,'opacity=".85"') + label(238,290,124,prod);
+      case "perfume": return r(255,100,90,80,gold,12) + r(275,175,50,35,"#b8902f") + r(170,205,260,280,hex,40,'opacity=".88"') + label(215,300,170,prod);
+      case "jar": return r(170,180,260,85,gold,18) + r(155,262,290,200,hex,38) + label(210,300,180,prod);
+      default: return r(120,230,360,220,hex,18) + r(105,185,390,60,hex,14) + r(280,185,40,265,gold) + '<path d="M300 185C230 100 190 170 300 185C410 170 370 100 300 185Z" fill="'+gold+'"/>' + label(205,295,190,prod);
+    }
+  }
+  function svg(body) {
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">' + r(0,0,600,600,"#fff") + body +
+      t(300,585,"Illustration only · actual product may look different",15,{f:"#777"}) + '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  }
+  function head(title, prod) {
+    return r(0,0,600,96,"#fff0f5") + t(300,46,title,30,{w:800, f:"#e80071"}) + t(300,78,prod.n,18,{w:700});
+  }
+  function shadow() { return '<ellipse cx="300" cy="505" rx="170" ry="16" fill="#000" opacity=".08"/>'; }
+
+  function art(prod) {
+    var shade = getSelectedShade(prod), hex = shade.hex;
+    var kind = KIND[prod.id] || BYCAT[prod.c] || "jar";
+    var guide = CATEGORY_GUIDES[prod.c] || CATEGORY_GUIDES.Lips;
+    var colour = /Lips|Face|Eyes|Nails/.test(prod.c);
+    var list = [];
+    /* 1: main */
+    list.push(svg(shadow() + pack(kind, hex, prod)));
+    /* 2: selected shade / variant close-up */
+    list.push(svg(head(colour ? "Shade Close-up" : "Selected Option", prod) +
+      '<path d="M90 330C150 190 250 190 300 260S450 360 520 210C535 300 470 420 360 400S190 330 90 330Z" fill="'+hex+'"/>' +
+      t(300,480,shade.name,30,{w:800}) + t(300,515,shade.finish,19,{f:"#666"})));
+    /* 3: all options */
+    var shades = prod.shades.slice(0, 12), g = "";
+    shades.forEach(function (s, i) {
+      var x = 110 + (i % 3) * 190, y = 170 + Math.floor(i / 3) * (shades.length > 9 ? 100 : 130);
+      g += c(x, y, 36, s.hex, s.disabled ? 'opacity=".3"' : 'stroke="#ddd" stroke-width="3"') + t(x, y + 58, s.name + (s.disabled ? " (sold out)" : ""), 15, {w:700});
+    });
+    list.push(svg(head(colour ? "All Shades" : "All Options", prod) + g));
+    /* 4: about */
+    var points = (prod.highlights || []).slice(0, 4);
+    list.push(svg(head("About This Item", prod) + '<g transform="translate(180 90) scale(.4)">' + pack(kind, hex, prod) + '</g>' +
+      r(60,320,480,46,"#fff0f5",23) + t(300,350,prod.tag,20,{w:800, f:"#e80071"}) +
+      (points.length ? points.map(function (p, i) { return t(300, 405 + i * 36, "✓ " + wrap(p, 48)[0], 19); }).join("") : para(prod.d, 410, 46, 21, 4))));
+    /* 5: how to use */
+    list.push(svg(head("How To Use", prod) + c(300,200,60,hex) + t(300,215,"✓",44,{w:800, f:"#fff"}) + para(prod.howToUse || guide.howToUse, 330, 40, 25, 5)));
+    /* 6: tips & care */
+    list.push(svg(head("Tips & Care", prod) + t(300,170,"Good for",24,{w:800, f:"#e80071"}) + para(guide.bestFor, 215, 44, 21, 4) +
+      t(300,370,"Storage & care",24,{w:800, f:"#e80071"}) + para(prod.careNote || guide.care, 415, 44, 21, 4)));
+    return list;
+  }
+
+  /* Real photos always win. Drawings are display-only and are never saved. */
+  function photos(prod) {
+    var real = [prod.img].concat(prod.extraImgs || []).filter(Boolean);
+    return real.length ? real : art(prod);
+  }
+
+  renderVisual = function (prod, cls) {
+    return '<img class="' + cls + '" src="' + escAdv(photos(prod)[0]) + '" alt="' + escAdv(prod.n) + '" onerror="this.style.display=\'none\'">';
+  };
+  galleryHtml = function (prod) {
+    var imgs = photos(prod);
+    if (imgs.length < 2) return "";
+    return '<div class="gallery-row">' + imgs.map(function (u, i) {
+      return '<img class="' + (i ? "" : "active") + '" src="' + escAdv(u) + '" alt="Product photo ' + (i + 1) + '" onclick="swapStageImg(this.src,this)" onmouseenter="swapStageImg(this.src,this)">';
+    }).join("") + '</div>';
+  };
+
+  var panel = document.getElementById("detailPanel");
+  var idx = 0, lastId = null, startX = null, swiped = false;
+  function thumbs() { return panel.querySelectorAll(".gallery-row img"); }
+  function show(i) {
+    var all = thumbs();
+    if (!all.length) return;
+    idx = (i + all.length) % all.length;
+    swapStageImg(all[idx].src, all[idx]);
+    var row = all[idx].parentNode;
+    row.scrollLeft = all[idx].offsetLeft - all[0].offsetLeft - row.clientWidth / 2 + 29;
+    count();
+  }
+  function count() {
+    var st = panel.querySelector(".detail-stage"), all = thumbs();
+    if (!st || all.length < 2) return;
+    var el = st.querySelector(".ac-count");
+    if (!el) { el = document.createElement("span"); el.className = "ac-count"; st.appendChild(el); }
+    var text = (idx + 1) + " / " + all.length;
+    if (el.textContent !== text) el.textContent = text;
+  }
+  /* keep the same picture after the page redraws (e.g. choosing a quantity) */
+  new MutationObserver(function (m) {
+    if (!m.some(function (x) { return x.target === panel; })) return;
+    if (lastId !== currentProductId) { idx = 0; lastId = currentProductId; }
+    if (idx) show(idx); else count();
+  }).observe(panel, { childList: true });
+
+  function mark(e) {
+    var img = e.target.closest && e.target.closest(".gallery-row img");
+    if (img) { idx = Array.prototype.indexOf.call(thumbs(), img); count(); }
+  }
+  panel.addEventListener("click", mark);
+  panel.addEventListener("mouseover", mark);
+  panel.addEventListener("touchstart", function (e) {
+    swiped = false;
+    startX = e.target.closest(".detail-stage") ? e.touches[0].clientX : null;
+  }, { passive: true });
+  panel.addEventListener("touchend", function (e) {
+    if (startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    startX = null;
+    if (Math.abs(dx) > 40) { swiped = true; show(idx + (dx < 0 ? 1 : -1)); }
+  });
+
+  var z = document.createElement("div");
+  z.id = "acZoom";
+  z.innerHTML = '<div class="z-top"><span></span><button type="button" data-z="close" aria-label="Close">✕</button></div><div class="z-area"><img alt="Product photo"></div><div class="z-nav"><button type="button" data-z="-1" aria-label="Previous">‹</button><button type="button" data-z="1" aria-label="Next">›</button></div>';
+  document.body.appendChild(z);
+  var big = z.querySelector(".z-area img");
+  function zoomShow() {
+    var cur = panel.querySelector(".detail-stage img.stage-img");
+    big.className = "";
+    big.src = cur.src;
+    var n = thumbs().length;
+    z.querySelector(".z-top span").textContent = n > 1 ? (idx + 1) + " / " + n + " · tap photo to zoom" : "Tap photo to zoom";
+    z.querySelector(".z-nav").style.display = n > 1 ? "" : "none";
+  }
+  panel.addEventListener("click", function (e) {
+    if (swiped) { swiped = false; return; }
+    if (e.target.closest("img.stage-img")) { zoomShow(); z.classList.add("open"); }
+  });
+  big.addEventListener("click", function () { big.classList.toggle("big"); });
+  z.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-z]");
+    if (!b) return;
+    if (b.dataset.z === "close") z.classList.remove("open");
+    else { show(idx + Number(b.dataset.z)); zoomShow(); }
+  });
+  window.addEventListener("hashchange", function () { z.classList.remove("open"); });
+
+  function redraw() { renderGrid(); renderBag(); syncViewWithHash(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", redraw); else redraw();
+})();
+</script>
 </body>
 </html>
